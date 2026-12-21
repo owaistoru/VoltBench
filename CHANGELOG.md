@@ -1,5 +1,15 @@
 # Changelog
 
+## 5.2.0 — Lab 1 bench matches the laboratory (2026-12-21)
+
+- Draw the transformer as a separate, numbered unit on the bench top. It was shown as a rack panel with a module number, which does not exist on the ECE 370 bench.
+- Place Variable Inductance (top left) and Variable Resistance (top middle) where they sit in the laboratory, with the power meters above them. Label the inductance in ohms and millihenries.
+- Open Lab 1 on a "Lab 1 set-up" view with only the equipment the experiment uses. A "Full rack" view shows where each panel sits among the unused ones.
+- Show V, I, P and PF together on both power meters, and name them primary and secondary instead of W1 and W2. Remove the duplicate readout tiles.
+- Remove the virtual fine load adjustment, which has no counterpart on the bench. 60 and 120 ohm on both R and L are accepted as the near-rated R-L point.
+- Show load switches only in the load tests; shorten the procedures; tell guided-mode users where each part is on the bench.
+- Keep the electrical model, wiring rules, oscilloscope and Labs 2-4 unchanged. Small artwork fixes to the power supply, Fluke labels and stacked-lead counters apply to all labs.
+
 ## 5.1.0 — Lab 1 oscilloscope (2026-12-21)
 
 - Add a Lab 1 Scope tab and a direct button from Task, with primary/secondary AC voltage/current probes.

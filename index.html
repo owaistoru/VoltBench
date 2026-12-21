@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>VoltBench v5.1.0 Wiring Trainer</title>
+<title>VoltBench v5.2.0 Wiring Trainer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Narrow:wght@500;600;700&family=Share+Tech+Mono&display=swap">
@@ -86,6 +86,25 @@ button,select,input{font:inherit;color:inherit}
   background:radial-gradient(circle at 1px 1px,rgba(0,0,0,.35) 1.2px,transparent 1.6px) 0 0/14px 14px,linear-gradient(#30353a,#272c30)}
 #bench{width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none;
   --ink:#1c2024;--muted:#58626a;--bg:#16191c;--line:#c9ced2;--card:#f4f5f6}
+/* Lab 1: a wide, uncluttered bench */
+.app.lab1 .svgwrap{max-height:calc(100vh - 306px)}
+.app.lab1 #ro{display:none}
+.app.lab1 .livebadge{top:auto;bottom:12px}
+.vseg button{height:22px;font-size:12px}
+.lbox button small{font:400 9px var(--f-mono);color:var(--faint);line-height:1.1}
+.app.lab1 .lbox button{width:44px;height:46px}
+.app.lab1 .deck{gap:12px 16px}
+.recbox{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin-left:auto;text-align:center}
+.recbox .btn{height:40px;padding:0 24px;font-size:14px}
+.recbox span{font:500 13px var(--f-ui);color:var(--dim)}.recbox b{color:var(--amber2)}
+.pmv{font:400 25px var(--f-mono);fill:#c4ebff}
+.pmk{font:600 9px var(--f-ui);fill:#7fd0ff}
+.pms{font:400 12px var(--f-mono);fill:#d3f07a}
+.role{font:700 11px var(--f-disp);letter-spacing:.09em}
+.role.p{fill:#9a4f00}.role.s{fill:#1a4fa6}
+.wood{fill:#5d4b3b;stroke:#33281e}
+.plate{fill:rgba(255,255,255,.045);stroke:rgba(255,255,255,.1)}
+.bt{font:600 12px var(--f-ui);fill:#cdb9a4}
 .zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;border-radius:5px;overflow:hidden;border:1px solid #000;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 .zoom button{width:30px;height:30px;border:0;border-bottom:1px solid #111;background:linear-gradient(#30363c,#262b30);color:var(--text);cursor:pointer;font:600 15px var(--f-ui);line-height:1}
 .zoom button:last-child{border-bottom:0}
@@ -242,7 +261,7 @@ kbd{font:400 12px var(--f-mono);border:1px solid #0d0f11;border-bottom-width:2px
 .cord.sel .edge{stroke:var(--hl);stroke-width:9}
 .cord.bad .edge{stroke:var(--bad);stroke-width:9}
 .plug{stroke:var(--cordedge);stroke-width:1.5}
-.cnt{font:600 9px var(--f-mono);fill:var(--ink);paint-order:stroke;stroke:var(--rack);stroke-width:3px}
+.cnt{font:700 10px var(--f-mono);fill:#fff;paint-order:stroke;stroke:#16191c;stroke-width:3.5px}
 .ghost{fill:none;stroke:var(--hl);stroke-width:3;stroke-dasharray:6 6;opacity:.9;pointer-events:none}
 .pulse{fill:none;stroke:var(--hl);stroke-width:3;pointer-events:none}
 .tmp{fill:none;stroke:var(--hl2);stroke-width:4;stroke-linecap:round;stroke-dasharray:2 7;pointer-events:none}
@@ -273,7 +292,7 @@ kbd{font:400 12px var(--f-mono);border:1px solid #0d0f11;border-bottom-width:2px
   <header class="hdr">
     <div class="brand">
       <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="8" fill="#121518" stroke="#3a4147"/><circle cx="20" cy="20" r="12" fill="none" stroke="#ffb21e" stroke-width="2.4"/><circle cx="20" cy="20" r="4.5" fill="#ffb21e"/><path d="M6 20h4M30 20h4" stroke="#ffb21e" stroke-width="2.4" stroke-linecap="round"/></svg>
-      <div><h1>Volt<span>Bench</span></h1><p>Lab-Volt EMS trainer · ECE 370 · v5.1.0</p></div>
+      <div><h1>Volt<span>Bench</span></h1><p>Lab-Volt EMS trainer · ECE 370 · v5.2.0</p></div>
     </div>
     <nav class="labs" id="labtabs" aria-label="Lab"></nav>
     <div class="hstats">
@@ -300,7 +319,7 @@ kbd{font:400 12px var(--f-mono);border:1px solid #0d0f11;border-bottom-width:2px
   </div>
   <main class="grid">
     <section class="benchcol">
-      <div class="ph">Bench <span class="sub" id="ph-sub"></span><span class="sp"></span><span class="hint">Drag jack to jack · tap a lead to remove · Ctrl + scroll to zoom</span></div>
+      <div class="ph">Bench <span class="sub" id="ph-sub"></span><span class="sp"></span><div class="seg vseg" id="viewseg" role="group" aria-label="Bench view" hidden><button data-view="setup" aria-pressed="true">Lab 1 set-up</button><button data-view="rack" aria-pressed="false">Full rack</button></div><span class="hint">Drag jack to jack · tap a lead to remove · Ctrl + scroll to zoom</span></div>
       <div class="svgwrap" id="wrap">
         <svg id="bench" viewBox="0 0 1250 1180" role="application" aria-label="Lab-Volt bench. Drag from one jack to another to plug in a lead."></svg>
         <span class="livebadge" id="livebadge">LIVE</span>
@@ -406,7 +425,7 @@ const MODS={},JK={},METERS={},KNOBS={};let CUR=null;
 function mod(id,x,y,w,h,title,num){CUR=id;MODS[id]={id,x,y,w,h,title,art:''};
   A(`<rect class="mbase" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/><text class="mt" x="${x+w/2}" y="${y+22}">${title}${num?` <tspan>${num}</tspan>`:''}</text>`);}
 function A(s){MODS[CUR].art+=s;}
-function jack(id,x,y,c,txt,o={}){JK[id]={id,x,y,c,txt,mod:CUR,r:o.r||9.5};}
+function jack(id,x,y,c,txt,o={}){JK[id]={id,x,y,bx:x,by:y,c,txt,mod:CUR,r:o.r||9.5};}
 function meter(id,cx0,y,w,h,cap){
   const x0=cx0-w/2,r=w*0.44,cy=y+h*0.78;let t='';
   for(let i=0;i<=10;i++){const a=Math.PI*(0.82-0.64*i/10),q=i%5?4:7;t+=`M${(cx0+Math.cos(a)*r).toFixed(1)} ${(cy-Math.sin(a)*r).toFixed(1)}L${(cx0+Math.cos(a)*(r-q)).toFixed(1)} ${(cy-Math.sin(a)*(r-q)).toFixed(1)}`;}
@@ -438,8 +457,8 @@ function IND(x,y){
   BOXR.forEach((v,i)=>{const bx=x+[95,146,197,248,300][i];
     A(`<path class="ln" d="M${bx} ${y+50}V${y+58}M${bx} ${y+110}V${y+125}"/>`+vcoil(bx,y+84,y+110,3)+
       `<g class="tog" id="sw-L${i}" data-sw="L${i}" role="switch" aria-label="Inductor ${v} ohm"><circle cx="${bx}" cy="${y+68}" r="9" fill="var(--modline)" stroke="var(--ink)" stroke-opacity=".5"/><line class="lev" x1="${bx}" y1="${y+68}" x2="${bx}" y2="${y+80}"/></g>`+
-      `<text class="sm" x="${bx-9}" y="${y+100}" text-anchor="end" style="text-transform:none">${v} Ω</text>`);});
-  A(`<text class="sm" x="${x+175}" y="${y+160}" text-anchor="middle">reactance at 60 Hz · 120 V</text>`);
+      `<text class="sm" x="${bx-9}" y="${y+100}" text-anchor="end" style="text-transform:none">${v} Ω</text><text class="sm" x="${bx-9}" y="${y+111}" text-anchor="end" style="text-transform:none;font-size:8px">${v*8/3} mH</text>`);});
+  A(`<text class="sm" x="${x+175}" y="${y+160}" text-anchor="middle">reactance at 60 Hz · 120 V · tap a switch</text>`);
   jack('LAr',x+40,y+50,'r','');jack('LAk',x+40,y+125,'k','');
 }
 function DCVA(id,x,y,pre){
@@ -480,8 +499,8 @@ FRH('frh2',50,700,'H','kH','8524 · #2');
 FRH('frh',450,700,'F','kF','8524');
 
 mod('ps',850,700,340,410,'Power supply','8525');
-meter('ps',925,716,110,84,'VOLTS');
-A(`<text class="sm" x="1015" y="796" text-anchor="middle">meter: 4-N</text>`);
+meter('ps',925,730,110,84,'VOLTS');
+A(`<text class="sm" x="1015" y="808" text-anchor="middle">meter: 4-N</text>`);
 [1100,1130,1160].forEach((x,i)=>A(`<circle id="lamp${i}" cx="${x}" cy="737" r="7" fill="var(--jy)" stroke="var(--jring)" opacity=".35"/>`));
 knob('kV',1125,815,44);A(`<text class="sm" x="1125" y="874" text-anchor="middle">variac 0 → 100 %</text>`);
 A(`<g class="clk" id="brkG" role="button" aria-label="Breaker"><rect x="876" y="836" width="50" height="56" rx="4" fill="var(--jk)"/><rect id="brkLever" x="892" y="862" width="18" height="22" rx="2" fill="var(--modline)"/><text class="sm" x="901" y="904" text-anchor="middle">breaker</text></g>`);
@@ -509,11 +528,13 @@ statorArt(50,930);
 A(`<path class="ln" d="M268 977V990M268 1060V1073"/>`+vcoil(268,990,1060,4)+`<text class="sm" x="300" y="1030" text-anchor="start">rotor</text><text class="sm" x="300" y="1042" text-anchor="start">field</text><text class="sm" x="268" y="1100" text-anchor="middle">DC excitation</text>`);
 statorJacks('G',50,930);jack('GFp',268,968,'r','7');jack('GFm',268,1082,'k','8');
 
-mod('xf',50,930,340,180,'Single-phase transformer','8341');
-A(`<path class="ln" d="M90 975V1095M96 975V1095M206 975V1095M212 975V1095M322 975V1095M328 975V1095" opacity=".35"/>`);
-[[60,'T1','T2','120 V'],[175,'T3','T4','208 V'],[290,'T5','T6','120 V']].forEach(([x,a,b,v])=>{A(`<path class="ln" d="M${x} 988V1000M${x} 1060V1072"/>`+vcoil(x,1000,1060,4)+`<circle cx="${x-10}" cy="1004" r="3" fill="var(--ink)"/><text class="sm" x="${x+18}" y="1034">${v}</text>`);});
-A(`<text class="sm" x="220" y="1100" text-anchor="middle">480 VA · 60 Hz · dot = start of winding</text>`);
-jack('T1',60,978,'r','1');jack('T2',60,1082,'k','2');jack('T3',175,978,'r','3');jack('T4',175,1082,'k','4');jack('T5',290,978,'r','5');jack('T6',290,1082,'k','6');
+/* Lab 1 transformer: a separate numbered unit that stands on the bench top. It is not a rack panel.
+   Its nameplate follows the course manual; the exact terminal positions of the real unit may differ. */
+mod('xf',150,416,560,196,'Transformer','No. '+BENCH_NO);
+[[235,'s','Secondary · 120 V'],[430,'','208 V · not used'],[625,'p','Primary · 120 V']].forEach(([x,k,t])=>{
+  A(`<g${k?'':' opacity=".38"'}><path class="ln" d="M${x} 490V498M${x} 558V566"/>`+vcoil(x,498,558,4)+`<circle cx="${x-17}" cy="478" r="3.5" fill="var(--ink)"/></g><text class="role ${k}" x="${x}" y="458" text-anchor="middle"${k?'':' style="fill:var(--muted)"'}>${t.toUpperCase()}</text>`);});
+A(`<path class="ln" d="M328 474V584M334 474V584M524 474V584M530 474V584" opacity=".35"/><rect x="190" y="592" width="480" height="15" rx="2" fill="#f7f7f2" stroke="var(--modline)"/><text class="sm" x="430" y="603" text-anchor="middle" style="text-transform:none">480 VA · 120/208/120 V · 4/2.3/4 A · 1 ph · 60 Hz · dot = start of winding</text>`);
+jack('T1',625,478,'r','',{r:11});jack('T2',625,578,'k','',{r:11});jack('T3',430,478,'r','',{r:9});jack('T4',430,578,'k','',{r:9});jack('T5',235,478,'r','',{r:11});jack('T6',235,578,'k','',{r:11});
 
 mod('dcm',450,930,340,180,'DC machine','8502');
 A(`<path class="ln" d="M485 970H545M627 970H680"/>`+coil(545,627,970,5)+`<text class="sm" x="586" y="990" text-anchor="middle">shunt field</text>`);
@@ -534,7 +555,7 @@ function inst(id,x,y,w,h,name,fluke){
     `<text class="it" x="${x+(fluke?90:12)}" y="${y+h-12}">${name}</text>`;
 }
 inst('fluke',60,20,240,120,'Fluke 45',true);
-A(`<text class="sm" x="64" y="40" text-anchor="middle" style="text-transform:none">VΩ</text><text class="sm" x="64" y="122" text-anchor="middle">COM</text><text class="sm" x="112" y="122" text-anchor="middle">10 A</text>`);
+A(`<text class="sm" x="78" y="40" text-anchor="middle" style="text-transform:none">VΩ</text><text class="sm" x="78" y="122" text-anchor="middle">COM</text><text class="sm" x="112" y="122" text-anchor="middle">10 A</text>`);
 jack('DV',78,55,'r','');jack('DC',78,100,'k','');jack('DA',112,100,'r','');
 inst('agil',930,20,290,120,'Agilent U3401A',true);
 A(`<text class="sm" x="958" y="34" text-anchor="middle">V</text><text class="sm" x="958" y="122" text-anchor="middle">COM</text><text class="sm" x="994" y="122" text-anchor="middle">10 A</text>`);
@@ -544,6 +565,26 @@ inst('w1',340,20,260,120,'GW Instek · W1');inst('w2',640,20,260,120,'GW Instek 
   A(`<rect fill="none" stroke="var(--muted)" stroke-dasharray="3 3" x="${x+183}" y="31" width="74" height="78" rx="4"/><text class="sm" x="${x+220}" y="124" text-anchor="middle">I · front · V</text>`);
   jack(n+'ip',x+200,50,'r','I+');jack(n+'im',x+200,92,'k','I−');jack(n+'vp',x+240,50,'r','V+');jack(n+'vm',x+240,92,'k','V−');});
 
+/* In Lab 1 the two digital power meters show V, I, P and PF at once, as the real ones do. */
+[['w1',340,'p','Primary power meter'],['w2',640,'s','Secondary power meter']].forEach(([id,x,k,t])=>{
+  MODS[id].artX=`<rect class="inst" x="${x}" y="20" width="260" height="120" rx="8"/><rect x="${x+8}" y="28" width="170" height="88" rx="4" fill="#10151f"/>`+
+    `<text class="pmk" x="${x+15}" y="52">Vrms</text><text class="pmv" id="pmv-${id}" x="${x+146}" y="55" text-anchor="end"></text><text class="pmk" id="pmvu-${id}" x="${x+151}" y="54">V</text>`+
+    `<text class="pmk" x="${x+15}" y="81">Irms</text><text class="pmv" id="pmi-${id}" x="${x+146}" y="84" text-anchor="end"></text><text class="pmk" id="pmiu-${id}" x="${x+151}" y="83">mA</text>`+
+    `<text class="pms" id="pmp-${id}" x="${x+15}" y="106"></text><text class="pms" id="pmf-${id}" x="${x+170}" y="106" text-anchor="end"></text>`+
+    `<text class="role ${k}" x="${x+10}" y="132">${t.toUpperCase()}</text><rect fill="none" stroke="var(--muted)" stroke-width=".8" x="${x+183}" y="35" width="74" height="74" rx="4"/>`+
+    `<text class="sm" x="${x+200}" y="31" text-anchor="middle" style="font-size:7px;letter-spacing:.02em">CURRENT</text><text class="sm" x="${x+240}" y="31" text-anchor="middle" style="font-size:7px;letter-spacing:.02em">VOLTAGE</text>`;});
+/* Lab 1 bench views. "setup" shows only the equipment Lab 1 uses; "rack" shows where it sits among the other panels.
+   at: module id -> [x, y, scale] of its top-left corner. */
+const XF_VIEW={
+  setup:{h:640,mods:['w2','w1','fluke','ind','vrA','ps','xf'],decor:[],at:{w2:[50,14,1.3],w1:[450,14,1.3],fluke:[866,14,1.3],ind:[50,200],vrA:[450,200],ps:[850,200],xf:[150,416]},
+    back:`<rect class="plate" x="32" y="184" width="1176" height="442" rx="8"/><rect class="wood" x="40" y="392" width="796" height="228" rx="5"/><text class="bt" x="52" y="411">Bench top, in front of the rack</text>`},
+  rack:{h:1400,mods:['w2','w1','fluke','ind','vrA','vrC','acv','dcva','acam','rh','frh','ps','xf'],decor:['wrm','dcm'],at:{w2:[90,24],w1:[490,24],fluke:[900,24],ind:[50,230],vrA:[450,230],xf:[345,1174]},
+    back:`<rect class="plate" x="32" y="214" width="1176" height="912" rx="8"/><rect class="wood" x="20" y="1140" width="1200" height="244" rx="5"/><text class="bt" x="36" y="1161">Bench top, in front of the rack</text>`}};
+const ampsAt=v=>`${120/v} A`;
+const XWHERE={ps:'power supply: bottom right of the rack',w1:'primary meter: on top of the rack, above Variable Resistance',w2:'secondary meter: on top of the rack, above Variable Inductance',xf:'transformer: its own unit on the bench top, not in the rack',vrA:'Variable Resistance: top row, middle',ind:'Variable Inductance: top row, left',fluke:'Fluke 45: on top of the rack, right'};
+const XDESC={P4:'power supply 4',P5:'power supply 5',P6:'power supply 6',T1:'transformer primary, dot end',T2:'transformer primary, other end',T3:'208 V winding, dot end',T4:'208 V winding, other end',T5:'transformer secondary, dot end',T6:'transformer secondary, other end',
+  VAr:'resistance, red',VAk:'resistance, black',VCr:'second resistance, red',VCk:'second resistance, black',LAr:'inductance, red',LAk:'inductance, black'};
+[['W1','primary meter'],['W2','secondary meter']].forEach(([w,n])=>[['ip','I+'],['im','I−'],['vp','V+'],['vm','V−']].forEach(([k,t])=>{XDESC[w+k]=n+' '+t;}));
 const MODNAME={fluke:'Fluke 45 multimeter',agil:'Agilent U3401A multimeter',w1:'wattmeter W1',w2:'wattmeter W2',vrA:'variable resistance A',vrB:'variable resistance B',vrC:'variable resistance C',acv:'AC voltmeter module',dcva:'DC volt-ammeter',dcva2:'DC volt-ammeter #2',acam:'AC ammeter module',rh:'three-phase rheostat',frh:'field rheostat',frh2:'field rheostat #2',ps:'power supply',wrm:'wound-rotor machine',qc:'squirrel-cage motor',sg:'synchronous machine',xf:'transformer',dcm:'DC machine',ind:'variable inductance'};
 const DESC={P4:'power supply 4 (line A)',P5:'power supply 5 (line B)',P6:'power supply 6 (line C)',PN:'power supply N',P7:'power supply 7 (0–120 V DC +)',P8:'power supply 8 (120 V DC +)',P7N:'power supply N (DC −)',P8N:'power supply N (DC −)',
   AA0:'AC ammeter A ±',AA1:'AC ammeter A 5 A',AA2:'AC ammeter A 10 A',AA3:'AC ammeter A 30 A',AB0:'AC ammeter B ±',AB1:'AC ammeter B 1 A',AB2:'AC ammeter B 5 A',AB3:'AC ammeter B 10 A',AB4:'AC ammeter B 30 A',AC0:'AC ammeter C ±',AC1:'AC ammeter C 5 A',AC2:'AC ammeter C 10 A',AC3:'AC ammeter C 30 A',
@@ -558,7 +599,7 @@ const DESC={P4:'power supply 4 (line A)',P5:'power supply 5 (line B)',P6:'power 
   LAr:'inductance red',LAk:'inductance black'};
 ['A','B','C'].forEach(b=>{DESC['V'+b+'r']=`resistance box ${b} red`;DESC['V'+b+'k']=`resistance box ${b} black`;});
 [['S','stator'],['Q','cage motor stator'],['G','synchronous stator']].forEach(([p,n])=>{for(let i=1;i<=6;i++)DESC[p+i]=`${n} ${i}`;});
-const desc=j=>DESC[j]||(JK[j]?MODNAME[JK[j].mod]+' '+(JK[j].txt||''):j);
+const desc=j=>(S.lab==='xf'&&XDESC[j])||DESC[j]||(JK[j]?MODNAME[JK[j].mod]+' '+(JK[j].txt||''):j);
 const TIES=[['PN','P7N','P8N']];
 const CANON={};TIES.forEach(t=>t.forEach(j=>CANON[j]=t[0]));
 const canon=j=>CANON[j]||j;
@@ -641,8 +682,8 @@ function collect(mode,ctx,P){
     if(!on(e.mod))continue;
     switch(e.t){
       case 'R':Y(e.id,e.a,e.b,cx(e.r,mode==='ac'?(e.x||0):0));break;
-      case 'VR':{const r=boxR(P.sw[e.box]);if(r)Y(e.id,e.a,e.b,cx(r/(P.mods.has('xf')?P.xfScale:1)));break;}
-      case 'IND':{let g=CZ;P.sw.L.forEach((o,i)=>{if(o){const scale=P.mods.has('xf')?P.xfScale:1;g=cadd(g,cinv(cx(P.mods.has('xf')&&mode==='ac'?0:BOXR[i]/40,mode==='ac'?BOXR[i]/scale:0)));}});if(g.re||g.im){const na=N(e.a),nb=N(e.b);if(na!==nb)L.push({id:e.id,k:'y',a:na,b:nb,y:g});}break;}
+      case 'VR':{const r=boxR(P.sw[e.box]);if(r)Y(e.id,e.a,e.b,cx(r));break;}
+      case 'IND':{let g=CZ;P.sw.L.forEach((o,i)=>{if(o)g=cadd(g,cinv(cx(P.mods.has('xf')&&mode==='ac'?0:BOXR[i]/40,mode==='ac'?BOXR[i]:0)));});if(g.re||g.im){const na=N(e.a),nb=N(e.b);if(na!==nb)L.push({id:e.id,k:'y',a:na,b:nb,y:g});}break;}
       case 'RH':Y(e.id,e.a,e.b,cx(0.05+P.rh*RHMAX));break;
       case 'ILK':if(P.rh>0.97)Y(e.id,e.a,e.b,cx(0.01));break;
       case 'FR':{const f=P[e.knob];Y(e.id,e.a,e.b,cx((e.half===1?(1-f):f)*200+0.5));break;}
@@ -795,19 +836,19 @@ function xfPri(ll){
   const pairs=ll?[['P4','P5'],['P5','P4'],['P4','P6'],['P6','P4'],['P5','P6'],['P6','P5']]:[['P4','PN'],['P5','PN'],['P6','PN']];
   const options=[];
   pairs.forEach(([a,b])=>[0,1].forEach(o=>{const t1=o?'T2':'T1',t2=o?'T1':'T2';
-    options.push({nets:[NET('p1',[a,'W1ip','W1vp'],'the supply side of W1'),NET('p2',['W1im',t1],'the lead from W1 into the primary winding'),NET('p3',[t2,b,'W1vm'],'the primary return to the supply')]});}));
+    options.push({nets:[NET('p1',[a,'W1ip','W1vp'],'the supply side of the primary meter'),NET('p2',['W1im',t1],'the lead from the primary meter into the primary winding'),NET('p3',[t2,b,'W1vm'],'the primary return to the supply')]});}));
   return {id:'pri',dom:'pri',label:'Primary',options};
 }
 function xfSec(kind){
   const options=[];
   for(const o of [0,1]){const t5=o?'T6':'T5',t6=o?'T5':'T6';
-    const s1=NET('s1',[t5,'W2ip','W2vp'],'the secondary side of W2');
+    const s1=NET('s1',[t5,'W2ip','W2vp'],'the transformer side of the secondary meter');
     if(kind==='oc')options.push({nets:[s1,NET('s2',[t6,'W2vm'],'the secondary return')]});
-    else if(kind==='sc')options.push({nets:[s1,NET('s2',['W2im',t6,'W2vm'],'the secondary short (through W2)')]});
+    else if(kind==='sc')options.push({nets:[s1,NET('s2',['W2im',t6,'W2vm'],'the secondary short (through the secondary meter)')]});
     else for(const b of ['A','B','C'])for(const sd of [0,1])for(const lo of (kind==='rl'?[0,1]:[null])){
       const x='V'+b+(sd?'k':'r'),y='V'+b+(sd?'r':'k'),must2=['W2im',x],must3=[t6,'W2vm',y];
       if(kind==='rl'){must2.push(lo?'LAk':'LAr');must3.push(lo?'LAr':'LAk');}
-      options.push({nets:[s1,NET('s2',must2,'the load side of W2'),NET('s3',must3,'the load return to the secondary')]});
+      options.push({nets:[s1,NET('s2',must2,'the load side of the secondary meter'),NET('s3',must3,'the load return to the secondary')]});
     }
   }
   return {id:'sec',dom:'sec',label:'Secondary',options};
@@ -877,9 +918,9 @@ const R_IM=[
  ['VAr','VBr','Two top boxes in parallel'],['VAk','VBk'],['M9','D3m'],['D3a','VBr'],['M7','VBk'],
  ['P4','AA0'],['P5','AB0'],['P6','AC0'],['AA2','W1ip','10 A jack'],['W1ip','W1vp','Short jumper'],['AB3','W2ip','10 A jack'],['W2ip','W2vp','Short jumper'],
  ['W1im','S4'],['W2im','S5'],['AC2','S6','10 A jack'],['W1vm','AC2'],['W2vm','AC2'],['PN','S3','optional'],['DV','S4','optional'],['DC','S1','optional']];
-const R_XF_PRI=[['P4','W1ip','Line A into W1 I+'],['W1ip','W1vp','Short jumper'],['W1im','T1'],['T2','P5','Back to line B: primary across 4–5 (line-to-line)'],['W1vm','T2']];
-const R_XF_PRI_SC=[['P4','W1ip'],['W1ip','W1vp','Short jumper'],['W1im','T1'],['T2','PN','Back to N: line-to-neutral for this test'],['W1vm','T2']];
-const R_XF_SEC=[['T5','W2ip'],['W2ip','W2vp','Short jumper'],['W2vm','T6']];
+const R_XF_PRI=[['P4','W1ip','Supply into the current input'],['W1ip','W1vp','Short jumper: the voltage input taps the same point'],['W1im','T1'],['T2','P5','Back to supply 5, so the primary sits across 4–5 (line-to-line)'],['W1vm','T2','Voltage return']];
+const R_XF_PRI_SC=[['P4','W1ip','Supply into the current input'],['W1ip','W1vp','Short jumper: the voltage input taps the same point'],['W1im','T1'],['T2','PN','Back to N, not 5: this test uses line-to-neutral'],['W1vm','T2','Voltage return']];
+const R_XF_SEC=[['T5','W2ip'],['W2ip','W2vp','Short jumper: the voltage input taps the same point'],['W2vm','T6','Voltage return']];
 const R_SGDC=[['Fp','F1'],['Fm','F3'],['F2','D2a'],['D2m','M1'],['M2','Fm'],['P7','D3b','30 A jack'],['D3m','M7'],['M9','P7N','Armature return. Spin-test the DC motor now, before wiring the generator']];
 const R_SGF=[['P8','H1','Fixed 120 V DC + to the top of the generator-field rheostat'],['P8N','H3'],['H2','DA','Fluke 10 A jack; set the Fluke to A⎓'],['DC','GFp','Fluke COM to rotor 7'],['GFm','H3','Rotor 8 back to rheostat 3']];
 const R_SGAC=[['G1','G2','Star jumper'],['G2','G3','Star jumper'],['G4','W1ip'],['W1ip','W1vp','Short jumper'],['G5','W2ip'],['W2ip','W2vp','Short jumper'],['G6','GA','Agilent 10 A jack, set to ACI'],
@@ -892,12 +933,12 @@ const R_RA=[['P7','D3b','30 A jack'],['D3m','VAr'],['VAr','VBr'],['VBr','VCr','T
 
 const MODSETS={base:['fluke','w1','w2','vrA','vrB','vrC','dcva','acam','frh','ps']};
 const LABS={
-  xf:{id:'xf',name:'Lab 1 · Single-phase transformer',mods:MODSETS.base.concat(['acv','rh','xf','ind']),shaft:[],
+  xf:{id:'xf',name:'Lab 1 · Transformer',mods:XF_VIEW.setup.mods,shaft:[],
     exps:{
-      xf_oc:{title:'open-circuit test',groups:[xfPri(true),xfSec('oc')],ref:R_XF_PRI.concat(R_XF_SEC,[['DV','T5','optional'],['DC','T6','optional']])},
-      xf_sc:{title:'short-circuit test',groups:[xfPri(false),xfSec('sc')],ref:R_XF_PRI_SC.concat([['T5','W2ip'],['W2ip','W2vp','Short jumper'],['W2im','T6','Secondary shorted through W2'],['W2vm','T6']])},
-      xf_r:{title:'resistive load test',groups:[xfPri(true),xfSec('r')],ref:R_XF_PRI.concat(R_XF_SEC,[['W2im','VAr','Load: resistance box A'],['VAk','T6']])},
-      xf_rl:{title:'R-L load test',groups:[xfPri(true),xfSec('rl')],ref:R_XF_PRI.concat(R_XF_SEC,[['W2im','VAr','Load: resistance box A'],['VAk','T6'],['VAr','LAr','Inductance in parallel'],['VAk','LAk']])}}},
+      xf_oc:{title:'open-circuit test',groups:[xfPri(true),xfSec('oc')],ref:R_XF_PRI.concat(R_XF_SEC)},
+      xf_sc:{title:'short-circuit test',groups:[xfPri(false),xfSec('sc')],ref:R_XF_PRI_SC.concat([['T5','W2ip'],['W2ip','W2vp','Short jumper: the voltage input taps the same point'],['W2im','T6','This lead shorts the secondary through the meter'],['W2vm','T6','Voltage return']])},
+      xf_r:{title:'resistive load test',groups:[xfPri(true),xfSec('r')],ref:R_XF_PRI.concat(R_XF_SEC,[['W2im','VAr','Meter output to the load'],['VAk','T6','Load return']])},
+      xf_rl:{title:'R-L load test',groups:[xfPri(true),xfSec('rl')],ref:R_XF_PRI.concat(R_XF_SEC,[['W2im','VAr','Meter output to the load'],['VAk','T6','Load return'],['VAr','LAr','Inductance in parallel with the resistance'],['VAk','LAk']])}}},
   im:{id:'im',name:'Lab 2 · Induction motor',mods:MODSETS.base.concat(['acv','rh','wrm','dcm']),shaft:['wrm','dcm'],
     exps:{
       run:{title:'no-load and load test',groups:[starGroup(),phaseGroup('A'),phaseGroup('B'),phaseC(),rotorGroup(false),fieldGroup(),armGroup()],req:['W1vm','W2vm'],ref:R_IM},
@@ -925,15 +966,16 @@ for(const lab of Object.values(LABS))for(const [id,ex] of Object.entries(lab.exp
    ========================================================= */
 const store={get(k,d){try{const v=localStorage.getItem('vb-'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem('vb-'+k,JSON.stringify(v));}catch(e){}}};
 const newMag=()=>({last:0,dir:1,peak:0});
-const S={lab:'im',exp:'run',wires:[],nid:1,bad:new Map(),sel:null,pending:null,
-  breaker:false,variac:0,variacT:0,xfScale:1,rh:1,field:0,field2:0,clamp:false,sw:{A:[0,0,0,0,0],B:[0,0,0,0,0],C:[0,0,0,0,0],L:[0,0,0,0,0]},fluke:'vac',
+const S={lab:'im',exp:'run',xfView:'setup',wires:[],nid:1,bad:new Map(),sel:null,pending:null,
+  breaker:false,variac:0,variacT:0,rh:1,field:0,field2:0,clamp:false,sw:{A:[0,0,0,0,0],B:[0,0,0,0,0],C:[0,0,0,0,0],L:[0,0,0,0,0]},fluke:'vac',
   omega:0,dcIf:0,sgIf:0,mag:{dc:newMag(),sg:newMag()},heat:{},ovt:{},angle:0,R:null,
   mode:'guided',t0:null,tEnd:null,log:[],mistakes:[],hints:0,incidents:[],placed:0,complete:false,
   records:[],ohms:[],fault:null,submitted:null,revealed:false,startMinRh:1,started:false,flags:{},streak:0,skipped:new Set(),
   xp:store.get('xp',0),ach:store.get('ach',{}),best:store.get('best',{}),mute:store.get('mute',false)};
+const XV=()=>XF_VIEW[S.xfView];
 const LAB=()=>LABS[S.lab], EX=()=>LABS[S.lab].exps[S.exp];
 const MODSET=()=>new Set(LAB().mods);
-function params(){return {mods:MODSET(),breaker:S.breaker,variac:S.variac,xfScale:S.xfScale,rh:S.rh,field:S.field,field2:S.field2,sw:S.sw,s:1,R2t:MP.R2,Ea:0,Esg:0,wr:0};}
+function params(){return {mods:MODSET(),breaker:S.breaker,variac:S.variac,rh:S.rh,field:S.field,field2:S.field2,sw:S.sw,s:1,R2t:MP.R2,Ea:0,Esg:0,wr:0};}
 
 /* =========================================================
    8. Simulation step
@@ -1089,11 +1131,11 @@ function scopeDownload(kind){
   const m=SCOPE.data||xfScopeModel(null),csv=kind==='csv';
   const text=csv?'t_ms,voltage_V,current_A\n'+xfScopeSamples(m,SCOPE.msDiv).map(p=>[p.t,p.v,p.i].map(x=>x.toFixed(8)).join(',')).join('\n'):'<?xml version="1.0" encoding="UTF-8"?>'+xfScopeSVG(m,SCOPE.msDiv,SCOPE.vDiv,SCOPE.iDiv);
   const url=URL.createObjectURL(new Blob([text],{type:csv?'text/csv;charset=utf-8':'image/svg+xml;charset=utf-8'})),a=document.createElement('a');
-  a.href=url;a.download=`VoltBench-5.1.0-${S.exp}-${SCOPE.probe}.${kind}`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  a.href=url;a.download=`VoltBench-5.2.0-${S.exp}-${SCOPE.probe}.${kind}`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 function renderScope(){
   const option=(v,label)=>`<option value="${v}">${label}</option>`;
-  $('#p-scope').innerHTML=`<div class="card"><div class="eyb">Lab 1 oscilloscope · <span id="scope-status"></span></div><label class="chk">Probe location <select id="scope-probe" aria-label="Scope probe location"><option value="primary">Primary · W1 voltage/current inputs</option><option value="secondary">Secondary · W2 voltage/current inputs</option></select></label><label class="chk">Timebase <select id="scope-time" aria-label="Scope timebase">${[0.5,1,2,5,10].map(v=>option(v,v+' ms/div')).join('')}</select></label><div class="ctl"><label>CH1 <select id="scope-vdiv" aria-label="Scope volts per division">${[0,5,10,20,50,100].map(v=>option(v,v?v+' V/div':'Auto V/div')).join('')}</select></label><label>CH2 <select id="scope-idiv" aria-label="Scope amps per division">${[0,0.01,0.02,0.05,0.1,0.5,1,2].map(v=>option(v,v?v+' A/div':'Auto A/div')).join('')}</select></label></div><div class="btns"><button class="btn primary" id="scope-freeze">${SCOPE.frozen?'Run':'Freeze'}</button><button class="btn" id="scope-csv">Download CSV</button><button class="btn" id="scope-svg">Download SVG</button></div></div><div class="card"><div id="scope-trace"></div><p class="help" id="scope-values" aria-live="off"></p><p class="help" id="scope-clipped" role="status"></p></div><div class="card"><div class="eyb">How to use the scope</div><p class="help">Complete the circuit with power off, then raise the variac slowly. Observe peaked primary current near rated OC voltage and the nearly sinusoidal reduced-voltage SC current. Switch probe location to compare the secondary. Freeze captures the displayed operating point; the bench continues to run.</p><p class="help">Synthetic steady-state reconstruction from live AC readings and a nonlinear magnetization curve. Trace RMS and real power match the AC meters. THD and crest factor describe one complete period. This view does not simulate inrush, hysteresis, probe errors, or harmonic feedback into the supply.</p></div>`;
+  $('#p-scope').innerHTML=`<div class="card"><div class="eyb">Lab 1 oscilloscope · <span id="scope-status"></span></div><label class="chk">Probe location <select id="scope-probe" aria-label="Scope probe location"><option value="primary">Primary meter inputs</option><option value="secondary">Secondary meter inputs</option></select></label><label class="chk">Timebase <select id="scope-time" aria-label="Scope timebase">${[0.5,1,2,5,10].map(v=>option(v,v+' ms/div')).join('')}</select></label><div class="ctl"><label>CH1 <select id="scope-vdiv" aria-label="Scope volts per division">${[0,5,10,20,50,100].map(v=>option(v,v?v+' V/div':'Auto V/div')).join('')}</select></label><label>CH2 <select id="scope-idiv" aria-label="Scope amps per division">${[0,0.01,0.02,0.05,0.1,0.5,1,2].map(v=>option(v,v?v+' A/div':'Auto A/div')).join('')}</select></label></div><div class="btns"><button class="btn primary" id="scope-freeze">${SCOPE.frozen?'Run':'Freeze'}</button><button class="btn" id="scope-csv">Download CSV</button><button class="btn" id="scope-svg">Download SVG</button></div></div><div class="card"><div id="scope-trace"></div><p class="help" id="scope-values" aria-live="off"></p><p class="help" id="scope-clipped" role="status"></p></div><div class="card"><div class="eyb">How to use the scope</div><p class="help">Complete the circuit with power off, then raise the variac slowly. Observe peaked primary current near rated OC voltage and the nearly sinusoidal reduced-voltage SC current. Switch probe location to compare the secondary. Freeze captures the displayed operating point; the bench continues to run.</p><p class="help">Synthetic steady-state reconstruction from live AC readings and a nonlinear magnetization curve. Trace RMS and real power match the AC meters. THD and crest factor describe one complete period. This view does not simulate inrush, hysteresis, probe errors, or harmonic feedback into the supply.</p></div>`;
   for(const [id,key] of [['scope-probe','probe'],['scope-time','msDiv'],['scope-vdiv','vDiv'],['scope-idiv','iDiv']]){
     const e=document.getElementById(id);e.value=SCOPE[key];e.onchange=()=>{SCOPE[key]=key==='probe'?e.value:Number(e.value);drawScope();};
   }
@@ -1111,7 +1153,7 @@ function xfEquivalent(records,ohms=[]){
   const Rc=oc.V1**2/oc.P1,Im=Math.sqrt(oc.I1**2-(oc.P1/oc.V1)**2),Xm=oc.V1/Im;
   const Req=sc.P1/sc.I1**2,Zeq=sc.V1/sc.I1,Xeq=Math.sqrt(Zeq**2-Req**2);
   const rows=[['R_c (Ω)',Rc,XFP.Rc],['X_m (Ω)',Xm,XFP.Xm],['R_eq (Ω)',Req,XFP.R1+XFP.R2],['X_eq (Ω)',Xeq,XFP.X1+XFP.X2]];
-  for(const [what,label,truth] of [['primary 1–2','Measured R₁ DC (Ω)',XFP.R1],['secondary 5–6','Measured R₂ DC (Ω)',XFP.R2]]){
+  for(const [what,label,truth] of [['primary winding','Measured R₁ DC (Ω)',XFP.R1],['secondary winding','Measured R₂ DC (Ω)',XFP.R2]]){
     const r=[...ohms].reverse().find(r=>r.what===what&&Number.isFinite(r.R));if(r)rows.push([label,r.R,truth]);
   }
   return {rows,p:{Rc,Xm,Req,Xeq},oc,sc};
@@ -1127,16 +1169,16 @@ function xfRegulation(records){
   records.forEach((r,i)=>{
     if(r.stage!=='After unloading')return;
     const fl=records.slice(0,i).reverse().find(x=>x.test===r.test&&x.stage==='Loaded');
-    if(!fl||Math.abs(fl.I2-4)>0.15||Math.abs(fl.V2-120)>2||Math.abs(fl.setting-r.setting)>0.0005)return;
+    if(!fl||Math.abs(fl.I2-4)>0.4||Math.abs(fl.V2-120)>2||Math.abs(fl.setting-r.setting)>0.0005)return;
     results.push({test:r.test,loaded:fl,unloaded:r,reg:100*(r.V2-fl.V2)/fl.V2});
   });return results;
 }
 function xfAnalysis(e){
-  const regs=xfRegulation(S.records),windings=['primary 1–2','secondary 5–6'].filter(w=>!S.ohms.some(r=>r.what===w));
-  let h=`<div class="card"><div class="eyb">Lab 1 · ratings and measurement sequence</div><p class="help">480 VA · 60 Hz · 120:120 V · 4 A. Terminals 3–4 are unused. Supply 4–5 for OC and load tests; 4–N for SC. Keep V₂ at 120 V while taking load points.</p><p class="help">Fine load adjustment is a virtual trim of connected R and L branches; 100% keeps the labelled bank values. Switch off every connected load at the same variac setting to record regulation. Measure isolated winding resistances after load tests.</p>`;
+  const regs=xfRegulation(S.records),windings=['primary winding','secondary winding'].filter(w=>!S.ohms.some(r=>r.what===w));
+  let h=`<div class="card"><div class="eyb">Lab 1 · ratings and measurement sequence</div><p class="help">480 VA · 60 Hz · 120:120 V · 4 A. The 208 V winding is not used. Supply 4–5 for open-circuit and load tests; 4–N for short-circuit. Keep V₂ at 120 V while taking load points. Measure the winding resistances after the load tests.</p>`;
   const count=S.records.filter(r=>r.test==='R load'&&r.stage!=='After unloading').length;
   h+=`<p class="help">Resistive test: ${count} point(s); at least 6 including 4 A are required. ${windings.length?'Still measure: '+windings.join(', ')+'.':'Both winding resistances recorded.'}</p></div>`;
-  h+=`<div class="card"><div class="eyb">Measured voltage regulation</div><p class="help">Record the 4 A, 120 V loaded point. Unload without changing the variac, wait for readings to settle, then Record again. Regulation = 100 × (V₂ unloaded − V₂ loaded) / V₂ loaded. This bench measurement includes the modeled supply impedance.</p>`;
+  h+=`<div class="card"><div class="eyb">Measured voltage regulation</div><p class="help">Record a loaded point at 120 V near rated current (30 Ω gives 4 A; 60 and 120 Ω on both R and L give about 4.2 A). Unload without changing the variac, wait for readings to settle, then Record again. Regulation = 100 × (V₂ unloaded − V₂ loaded) / V₂ loaded. This bench measurement includes the modeled supply impedance.</p>`;
   h+=regs.length?`<table class="dt"><tr><th>Load</th><th>V₂ loaded</th><th>V₂ unloaded</th><th>Reg. %</th></tr>${regs.map(r=>`<tr><td>${r.test}</td><td>${fx(r.loaded.V2,2)}</td><td>${fx(r.unloaded.V2,2)}</td><td>${fx(r.reg,2)}</td></tr>`).join('')}</table>`:'<p class="help">No matched rated-load/unloaded pair yet. Do not readjust the supply after unloading.</p>';
   h+='</div>';
   if(e.p){const p=e.p,points=[1,Math.SQRT1_2].map(pf=>({pf,...xfPredict(p,4,pf)}));
@@ -1147,9 +1189,9 @@ function xfAnalysis(e){
 }
 const UI={
   xf:{
-    deck:['variac','loads','ind'],
-    tiles:[['V₁ primary',R=>fx(R.w.w1.V,1)+'<small>V</small>'],['I₁',R=>fx(R.w.w1.I,3)+'<small>A</small>'],['P₁ (W1)',R=>fx(R.w.w1.P,2)+'<small>W</small>'],
-      ['V₂ secondary',R=>fx(R.w.w2.V,1)+'<small>V</small>'],['I₂',R=>fx(R.w.w2.I,3)+'<small>A</small>'],['P₂ (W2)',R=>fx(R.w.w2.P,2)+'<small>W</small>'],['Efficiency',R=>R.w.w1.P>1?fx(100*R.w.w2.P/R.w.w1.P,1)+'<small>%</small>':'—']],
+    get deck(){return {xf_r:['variac','loads'],xf_rl:['variac','loads','ind']}[S.exp]||['variac'];},
+    target:{xf_oc:'Set <b>primary = 120 V</b>',xf_sc:'Set <b>secondary = 4 A</b>',xf_r:'Hold <b>secondary = 120 V</b>',xf_rl:'Hold <b>secondary = 120 V</b>'},
+    tiles:[], // the two power meters on the bench are the readout
     record(R){
       const test={xf_oc:'Open-circuit',xf_sc:'Short-circuit',xf_r:'R load',xf_rl:'RL load'}[S.exp];
       const previous=[...S.records].reverse().find(r=>r.test===test&&r.stage==='Loaded');
@@ -1158,7 +1200,7 @@ const UI={
       return {test,stage,setting:S.variacT,V1:R.w.w1.V,I1:R.w.w1.I,P1:R.w.w1.P,V2:R.w.w2.V,I2:R.w.w2.I,P2:R.w.w2.P,
         eff:R.w.w1.P>0?R.w.w2.P/R.w.w1.P:0,pf2:R.w.w2.V*R.w.w2.I>0.01?R.w.w2.P/(R.w.w2.V*R.w.w2.I):0};},
     cols:[['Test','test'],['Stage','stage'],['Variac %','setting',2,100],['V₁','V1',2],['I₁','I1',4],['P₁','P1',2],['V₂','V2',2],['I₂','I2',4],['P₂','P2',2],['η %','eff',2,100],['PF₂','pf2',3]],
-    ohm:['primary 1–2','secondary 5–6'],
+    ohm:['primary winding','secondary winding'],
     eqc(){return xfEquivalent(S.records,S.ohms);},
     plots:[{id:'eff',label:'Efficiency vs I₂',xl:'I₂ (A)',yl:'efficiency (%)',pts:r=>r.filter(x=>x.test==='R load'&&x.stage!=='After unloading').map(x=>[x.I2,x.eff*100]),
         model:e=>e&&e.p?xfSweep(e.p).map(p=>[p.I,p.eff*100]):null},
@@ -1168,9 +1210,9 @@ const UI={
           {label:'Copper loss',color:'var(--hl2)',pts:xfSweep(e.p).map(p=>[p.I,p.Pcu])}]:[]},
       {id:'v2',label:'V₂ vs I₂',xl:'I₂ (A)',yl:'V₂ (V)',pts:r=>r.filter(x=>x.test.includes('load')).map(x=>[x.I2,x.V2,x.test==='RL load'?1:0])}],
     faults:[
-      {id:'w2v',lvl:'Easy',exp:'xf_r',story:'The load runs and W1 reads normally, but W2 shows 0 V and 0 W.',apply:w=>w.filter(x=>!(x.a==='W2vm'&&x.b==='T6')),q:'Why does W2 read 0 W?',ch:['Its voltage coil has no return (V− lead missing)','The transformer is open-circuited','The load is purely inductive','W2 is on the wrong range'],ans:0},
-      {id:'w2rev',lvl:'Medium',exp:'xf_r',story:'Under load, W2 shows a negative power about equal to the load, while W1 is positive.',apply:w=>w.map(x=>x.a==='T5'&&x.b==='W2ip'?{a:'T5',b:'W2im'}:x.a==='W2im'&&x.b==='VAr'?{a:'W2ip',b:'VAr'}:x),q:'What is wrong?',ch:['W2 current coil is connected backwards (I+ and I− swapped)','The secondary winding is reversed','The transformer is overloaded','The variac is too high'],ans:0},
-      {id:'bypass',lvl:'Medium',exp:'xf_r',story:'Load current flows (the boxes get warm) but W2 shows 0.00 A.',apply:w=>w.map(x=>x.a==='W2im'&&x.b==='VAr'?{a:'T5',b:'VAr'}:x),q:'Why does W2 read no current?',ch:['The load is fed straight from terminal 5, bypassing W2’s current coil','The load switches are off','W2’s fuse is blown','The transformer secondary is open'],ans:0}],
+      {id:'w2v',lvl:'Easy',exp:'xf_r',story:'The load runs and the primary meter reads normally, but the secondary meter shows 0 V and 0 W.',apply:w=>w.filter(x=>!(x.a==='W2vm'&&x.b==='T6')),q:'Why does the secondary meter read 0 W?',ch:['Its voltage input has no return (V− lead missing)','The transformer is open-circuited','The load is purely inductive','It is on the wrong range'],ans:0},
+      {id:'w2rev',lvl:'Medium',exp:'xf_r',story:'Under load, the secondary meter shows a negative power about equal to the load, while the primary meter is positive.',apply:w=>w.map(x=>x.a==='T5'&&x.b==='W2ip'?{a:'T5',b:'W2im'}:x.a==='W2im'&&x.b==='VAr'?{a:'W2ip',b:'VAr'}:x),q:'What is wrong?',ch:['The secondary meter’s current input is backwards (I+ and I− swapped)','The secondary winding is reversed','The transformer is overloaded','The variac is too high'],ans:0},
+      {id:'bypass',lvl:'Medium',exp:'xf_r',story:'Load current flows (the boxes get warm) but the secondary meter shows no current.',apply:w=>w.map(x=>x.a==='W2im'&&x.b==='VAr'?{a:'T5',b:'VAr'}:x),q:'Why does it read no current?',ch:['The load is fed straight from the transformer, bypassing the meter’s current input','The load switches are off','The meter’s fuse is blown','The transformer secondary is open'],ans:0}],
     schem:schemXF},
   im:{
     deck:['variac','rh','field','loads','clamp'],
@@ -1258,7 +1300,7 @@ const coilH=(x,y,n=3,r=6)=>{let d=`M${x} ${y}`;for(let i=0;i<n;i++)d+=` a${r} ${
 const coilV=(x,y,n=3,r=6)=>{let d=`M${x} ${y}`;for(let i=0;i<n;i++)d+=` a${r} ${r} 0 0 1 0 ${2*r}`;return d;};
 const samm=(x,y,t)=>`<circle cx="${x}" cy="${y}" r="10" fill="var(--card)" stroke="${SC_C}"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="700" fill="${SC_C}" stroke="none">A</text><text x="${x}" y="${y-14}" text-anchor="middle" font-size="9" fill="var(--muted)" stroke="none">${t}</text>`;
 const stxt=(x,y,t,o='')=>`<text x="${x}" y="${y}" stroke="none" fill="${SC_C}" font-size="10" ${o}>${t}</text>`;
-const wm=(x,y,label)=>`<rect x="${x}" y="${y-14}" width="56" height="44" stroke-dasharray="3 2" stroke="var(--bad)" fill="none"/><text x="${x+28}" y="${y-17}" stroke="none" fill="var(--bad)" font-size="9" text-anchor="middle">${label}</text><path d="${coilH(x+16,y,2,6)}" stroke="var(--bad)" fill="var(--card)"/><path d="M${x+10} ${y}V${y+20}H${x+20}"/><path d="${coilH(x+20,y+20,2,5)}" stroke="var(--bad)"/>`;
+const wm=(x,y,label,c='var(--bad)')=>`<rect x="${x}" y="${y-14}" width="56" height="44" stroke-dasharray="3 2" stroke="${c}" fill="none"/><text x="${x+28}" y="${y-17}" stroke="none" fill="${c}" font-size="9" text-anchor="middle">${label}</text><path d="${coilH(x+16,y,2,6)}" stroke="${c}" fill="var(--card)"/><path d="M${x+10} ${y}V${y+20}H${x+20}"/><path d="${coilH(x+20,y+20,2,5)}" stroke="${c}"/>`;
 function svgWrap(h,inner,label){return `<svg viewBox="0 0 520 ${h}" role="img" aria-label="${label}"><g stroke="${SC_C}" fill="none" stroke-width="1.4" font-family="var(--f-body)">${inner}</g></svg>`;}
 function dcField(x,y,lbl,src='125 V DC'){ // potentiometer feeding a field through a 2 A ammeter
   return stxt(x,y+4,'+','font-size="14" font-weight="700"')+stxt(x+2,y+126,'−','font-size="14" font-weight="700"')+stxt(x-2,y+60,src.split(' ')[0])+stxt(x-2,y+72,src.split(' ').slice(1).join(' '))+
@@ -1281,9 +1323,9 @@ function schemIM(ex){
 function schemXF(ex){
   const ln=ex.id==='xf_sc';let s=stxt(8,14,`Fig. ${{xf_oc:'1.7',xf_sc:'1.8',xf_r:'1.9',xf_rl:'1.9 + L'}[ex.id]} · ${ex.title}`,'fill="var(--muted)"');
   s+=`<circle cx="40" cy="100" r="18"/><path d="M30 100q5 -8 10 0t10 0"/>`+stxt(8,140,ln?'0–120 V (4–N)':'0–208 V (4–5)','font-size="9"');
-  s+=`<path d="M40 82V45H86M40 118V160H200"/>`+wm(70,45,'W1')+`<path d="M110 45H200V70"/><path d="M80 65V65"/><path d="M110 65H122V160"/><circle cx="122" cy="160" r="2.5" fill="${SC_C}"/>`;
-  s+=`<path d="${coilV(200,70,5,6)}"/><path d="M200 130V160"/><path d="M226 66V134M232 66V134"/><path d="${coilV(258,70,5,6)}" transform="translate(516 0) scale(-1 1)"/><path d="M258 70V45H316M258 130V160H420"/>`+stxt(229,182,'transformer','text-anchor="middle"');
-  s+=wm(300,45,'W2')+`<path d="M340 65H352V160"/><circle cx="352" cy="160" r="2.5" fill="${SC_C}"/>`;
+  s+=`<path d="M40 82V45H86M40 118V160H200"/>`+wm(70,45,'primary meter','var(--hl)')+`<path d="M110 45H200V70"/><path d="M80 65V65"/><path d="M110 65H122V160"/><circle cx="122" cy="160" r="2.5" fill="${SC_C}"/>`;
+  s+=`<path d="${coilV(200,70,5,6)}"/><path d="M200 130V160"/><path d="M226 66V134M232 66V134"/><path d="${coilV(258,70,5,6)}" transform="translate(516 0) scale(-1 1)"/><path d="M258 70V45H316M258 130V160H420"/><circle cx="190" cy="76" r="2.5" fill="${SC_C}"/><circle cx="268" cy="76" r="2.5" fill="${SC_C}"/>`+stxt(229,182,'transformer 120 : 120 V','text-anchor="middle"');
+  s+=wm(300,45,'secondary meter','var(--hl2)')+`<path d="M340 65H352V160"/><circle cx="352" cy="160" r="2.5" fill="${SC_C}"/>`;
   if(ex.id==='xf_oc')s+=`<path d="M340 45H360"/>`+stxt(380,100,'open','fill="var(--muted)"');
   else if(ln)s+=`<path d="M340 45H420V160" stroke-width="2.4"/>`+stxt(430,105,'short');
   else{s+=`<path d="M340 45H440V75"/><rect x="434" y="75" width="12" height="50"/><path d="M440 125V160H420"/>`+stxt(452,104,'R');
@@ -1321,10 +1363,10 @@ function schemDG(ex){
   return svgWrap(ex.id==='dg_ra'?180:290,s,'DC generator schematic');
 }
 const POWER={
-  xf_oc:['Use 120 V windings 1–2 and 5–6. Leave 208 V winding 3–4 unused. The primary supply is variable line-to-line 4–5.','Start with the variac at zero and all load switches off. Complete wiring, then close the simulated breaker.','Increase the supply slowly to V₁ = 120 V (about 58%). Record V₁, I₁, P₁ and V₂. Return to zero, then switch off.'],
-  xf_sc:['With power off, change the primary return from 5 to N. Short the secondary through W2’s current input as shown; do not bypass the meter.','Begin at zero variac. Close the breaker and raise the supply slowly until I₂ = 4 A. Expect roughly 20 V primary, not 120 V.','Record both meters. Return the variac to zero and switch off before changing connections.'],
-  xf_r:['Use line-to-line 4–5. Start at zero with every load off, close the breaker, and raise V₂ to 120 V. Record the initial no-load point.','Record at least six points from no load to 4.4 A, including 4.0 A. At each load, adjust the variac to keep V₂ = 120 V. Fine load adjustment fills the gaps between bank switches.','For regulation, record the 4 A loaded point at 120 V, then switch all load branches off without moving the variac. Record again; the Data panel pairs these two readings.','Return to zero and switch off.'],
-  xf_rl:['Use line-to-line 4–5 and parallel R and L branches. Begin at zero with the load switches off.','A useful starting combination is 60 ∥ 120 Ω in R and in X_L. At 120 V it draws about 4.24 A, not 4 A; set Fine load adjustment to about 94.3% to approach 4 A and PF 0.707 lagging.','Raise the supply gradually and hold V₂ = 120 V. Adjust the load to I₂ = 4 A and verify the displayed PF, then record.','Switch off both R and L loads without changing the variac and record the unloaded point for regulation. Return to zero, switch off and remove the test leads.','After the load tests, measure both isolated winding resistances with the Fluke on Ω and all supplies off.'],
+  xf_oc:['Variac at 0 %. Breaker on.','Raise the variac slowly until the primary meter reads 120 V (about 58 %).','Press Record. Open the Scope tab to see the current waveform.','Variac back to 0 %, breaker off.'],
+  xf_sc:['Variac at 0 %. Breaker on.','Raise the variac very slowly until the secondary meter reads 4 A. You need only about 20 V on the primary, not 120 V.','Press Record.','Variac back to 0 %, breaker off.'],
+  xf_r:['Variac at 0 %, every load switch off. Breaker on.','Raise the variac until the secondary meter reads 120 V. Press Record (no load).','Switch in resistors to get about 0.5, 1, 2, 3, 4 and 4.5 A. Each time, bring the secondary back to 120 V, then Record.','For regulation: leave only 30 Ω on (4 A) at 120 V and Record. Then switch it off without touching the variac and Record again.','Variac back to 0 %, breaker off.'],
+  xf_rl:['Variac at 0 %, every load switch off. Breaker on.','Switch on 60 Ω and 120 Ω on both the resistance and the inductance. Equal R and X give a power factor of about 0.707.','Raise the variac until the secondary meter reads 120 V. Expect about 4.2 A. Press Record.','For regulation: switch every load off without touching the variac, then Record again.','Variac back to 0 %, breaker off. Remove the leads, then measure each winding resistance with the Fluke on Ω.'],
   run:['Check: variac 0 %, rotor rheostat fully CW, field 0 %, all load switches off.','Breaker on, raise the variac slowly to 100 %. Wait for the speed to pick up and the current to fall.','Turn the rotor rheostat fully CCW. Record the no-load point.','Raise the field to about 1 A, then switch in load resistors one by one; record each time and keep line currents under 10 A.'],
   br:['Rotor clamp on, variac 0 %.','Breaker on, raise the variac slowly until one line current reaches about 10 A (around 20 %).','Record, bring the variac back to 0 and switch off.'],
   sg_load:['Breaker on with variac 0 %. First set the DC motor field to 0.81 A (right rheostat, middle DC meter). Fluke on A⎓.','Raise the variac (DC motor armature supply) until the shaft runs at 1800 rpm; hold it within 5 rpm for every reading.','Open-circuit test: with loads off, raise the generator field (rheostat #2) in steps up to 1.1 A, recording at each step. Never step it back down.','Load test: set rated field, switch in balanced load on boxes A, B and C, hold 1800 rpm, record. Shut down: generator field to 0, armature supply to 0, motor field to 0.'],
@@ -1434,13 +1476,23 @@ function hazard(wires){
    ========================================================= */
 function $(q){return document.querySelector(q);}
 const svg=$('#bench');
+function applyLayout(){ // jack positions follow the module positions of the current view
+  const at=S.lab==='xf'?XV().at:{};
+  ALLJ.forEach(j=>{const k=JK[j],m=MODS[k.mod],p=at[k.mod],z=p&&p[2]||1;k.x=p?p[0]+(k.bx-m.x)*z:k.bx;k.y=p?p[1]+(k.by-m.y)*z:k.by;});
+  return id=>{const p=at[id],m=MODS[id],z=p&&p[2]||1;return p?` transform="translate(${p[0]-m.x*z} ${p[1]-m.y*z}) scale(${z})"`:'';};
+}
+const face=m=>S.lab!=='xf'?m.art:(m.artX||m.art).replace(/(Variable resistance) [AC]/,'$1');
 function renderBench(){
+  const place=applyLayout(),lab1=S.lab==='xf';
+  document.querySelector('.app').classList.toggle('lab1',lab1);$('#viewseg').hidden=!lab1;
+  document.querySelectorAll('#viewseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===S.xfView));
   let h=`<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="var(--jk)" opacity=".85"/><line x1="0" y1="0" x2="0" y2="8" stroke="var(--modline)" stroke-width="2"/></pattern></defs>`;
+  if(lab1){h+=XV().back;XV().decor.forEach(id=>{h+=`<g class="mod dim" aria-hidden="true">${MODS[id].art}${ALLJ.filter(j=>JK[j].mod===id).map(j=>`<circle class="sock" cx="${JK[j].bx}" cy="${JK[j].by}" r="${JK[j].r}" fill="var(--j${JK[j].c})"/>`).join('')}</g>`;});}
   for(const id of LAB().mods){
     const m=MODS[id];let jk='';
     for(const j of ALLJ.filter(j=>JK[j].mod===id)){const k=JK[j];
-      jk+=`<g class="jkg" data-j="${j}" id="j-${j}"><circle class="sock" cx="${k.x}" cy="${k.y}" r="${k.r}" fill="var(--j${k.c})" stroke="var(--jring)" stroke-width="1.6"/>${k.txt?`<text class="jt${k.c==='y'||k.c==='w'?' dk':''}" x="${k.x}" y="${k.y+3}">${k.txt}</text>`:''}<circle class="hit" cx="${k.x}" cy="${k.y}" r="15"/></g>`;}
-    h+=`<g class="mod" id="m-${id}">${m.art}${jk}</g>`;
+      jk+=`<g class="jkg" data-j="${j}" id="j-${j}"><circle class="sock" cx="${k.bx}" cy="${k.by}" r="${k.r}" fill="var(--j${k.c})" stroke="var(--jring)" stroke-width="1.6"/>${k.txt?`<text class="jt${k.c==='y'||k.c==='w'?' dk':''}" x="${k.bx}" y="${k.by+3}">${k.txt}</text>`:''}<circle class="hit" cx="${k.bx}" cy="${k.by}" r="15"/></g>`;}
+    h+=`<g class="mod" id="m-${id}"${place(id)}>${face(m)}${jk}</g>`;
   }
   h+=`<g id="ghost"></g><g id="cords"></g><g id="fx"></g><path id="tmp" class="tmp" d=""/>`;
   svg.innerHTML=h;
@@ -1466,7 +1518,7 @@ function renderGhost(){
   if(S.hintPair){const a=JK[S.hintPair[0]],b=JK[S.hintPair[1]];h+=`<circle class="pulse" cx="${a.x}" cy="${a.y}" r="12"/><circle class="pulse" cx="${b.x}" cy="${b.y}" r="12"/>`;}
   const g=$('#ghost');if(g)g.innerHTML=h;
 }
-function dimModules(){const ex=EX();for(const id of LAB().mods){const e=$('#m-'+id);if(e)e.classList.toggle('dim',(S.mode==='guided'||S.mode==='practice')&&!ex.used.has(id));}}
+function dimModules(){const ex=EX();for(const id of LAB().mods){const e=$('#m-'+id);if(e)e.classList.toggle('dim',(S.mode==='guided'||S.mode==='practice')&&(!ex.used.has(id)||(S.lab==='xf'&&id==='vrC')));}}
 function setNeedle(id,frac){const m=METERS[id];if(m)m.target=Math.max(-0.07,Math.min(1.07,frac||0));}
 function drawNeedles(dt){
   const mods=LAB().mods;
@@ -1490,6 +1542,9 @@ function updateVisuals(dt){
   const dg=document.getElementById('discg');if(dg){S.angle+=S.omega*dt*0.18;dg.setAttribute('transform',`rotate(${(S.angle*180/Math.PI)%360})`);}
   lcdT+=dt;if(lcdT<0.15)return;lcdT=0;
   ['w1','w2'].forEach(w=>{const x=R.w[w];setT('lcd-'+w,S.breaker?(x.I>10.5?'OL  A':`${fx(x.P,0)} W`):'----');setT('lcs-'+w,S.breaker?`${fx(x.V,1)} V  ${fx(x.I,2)} A`:'');});
+  if(S.lab==='xf')['w1','w2'].forEach(w=>{const x=R.w[w],ma=x.I<1,over=x.I>10.5,va=x.V*x.I;
+    setT('pmv-'+w,x.V<10?fx(x.V,3):fx(x.V,2));setT('pmi-'+w,over?'OL':ma?fx(x.I*1000,x.I<0.001?3:2):fx(x.I,4));setT('pmiu-'+w,ma?'mA':'A');
+    setT('pmp-'+w,'P '+fx(x.P,Math.abs(x.P)<100?3:2)+' W');setT('pmf-'+w,'PF '+(va>0.01?fx(x.P/va,3):'----'));});
   let fl='----',fs={vac:'AC volts',vdc:'DC volts',ohm:'ohms',adc:'DC amps (10 A jack)',aac:'AC amps (10 A jack)'}[S.fluke];
   if(S.fluke==='ohm'){const r=ohmReading();fl=r>5e6?'OL  Ω':(r<1000?r.toFixed(3)+' Ω':(r/1000).toFixed(2)+' kΩ');}
   else if(S.breaker)fl={vac:fx(R.flkV,1)+' V~',vdc:fx(R.flkD,1)+' V⎓',adc:fx(R.flkA,3)+' A⎓',aac:fx(R.flkAac,3)+' A~'}[S.fluke];
@@ -1516,7 +1571,8 @@ function spark(e){
 /* =========================================================
    13. Pointer interaction
    ========================================================= */
-let vb=[0,0,1250,1180];const setVB=()=>svg.setAttribute('viewBox',vb.map(v=>v.toFixed(1)).join(' '));
+const BH=()=>S.lab==='xf'?XV().h:1180;
+let vb=[0,0,1250,1180];const setVB=()=>{svg.setAttribute('viewBox',vb.map(v=>v.toFixed(1)).join(' '));$('#wrap').style.aspectRatio='1250/'+BH();};
 function svgPt(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
 function nearestJack(pt,ex){let best=null,bd=24;for(const j of ALLJ){if(j===ex||!activeJ(j))continue;const k=JK[j],d=Math.hypot(k.x-pt.x,k.y-pt.y);if(d<bd){bd=d;best=j;}}return best;}
 let drag=null,pan=null,snapEl=null;
@@ -1543,8 +1599,15 @@ svg.addEventListener('pointerup',e=>{
 });
 function setPending(j){clearPending();S.pending=j;$('#j-'+j).classList.add('pend');toast('Lead in hand',`Picked up at ${desc(j)}. Tap the other jack.`,'',1800);}
 function clearPending(){if(S.pending){const e=$('#j-'+S.pending);if(e)e.classList.remove('pend');}S.pending=null;}
-function zoom(f){const c0=vb[0]+vb[2]/2,c1=vb[1]+vb[3]/2;vb[2]=Math.max(300,Math.min(1250,vb[2]*f));vb[3]=vb[2]*1180/1250;vb[0]=c0-vb[2]/2;vb[1]=c1-vb[3]/2;setVB();}
-$('#zin').onclick=()=>zoom(0.8);$('#zout').onclick=()=>zoom(1.25);$('#zfit').onclick=()=>{vb=[0,0,1250,1180];setVB();};
+function zoom(f){const c0=vb[0]+vb[2]/2,c1=vb[1]+vb[3]/2;vb[2]=Math.max(300,Math.min(1250,vb[2]*f));vb[3]=vb[2]*BH()/1250;vb[0]=c0-vb[2]/2;vb[1]=c1-vb[3]/2;setVB();}
+function setView(v){
+  if(v===S.xfView||!XF_VIEW[v])return;
+  const lost=S.wires.filter(w=>[w.a,w.b].some(j=>XV().mods.includes(JK[j].mod)&&!XF_VIEW[v].mods.includes(JK[j].mod)));
+  if(lost.length){toast('Leads on other panels','Unplug the leads from the panels Lab 1 does not use, then switch the view.','bad');return;}
+  clearPending();S.xfView=v;LABS.xf.mods=XV().mods;renderBench();renderWires();dimModules();renderDeck();vb=[0,0,1250,BH()];setVB();
+}
+document.querySelectorAll('#viewseg button').forEach(b=>b.onclick=()=>setView(b.dataset.view));
+$('#zin').onclick=()=>zoom(0.8);$('#zout').onclick=()=>zoom(1.25);$('#zfit').onclick=()=>{vb=[0,0,1250,BH()];setVB();};
 svg.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();zoom(e.deltaY>0?1.1:0.9);},{passive:false});
 document.addEventListener('keydown',e=>{
   if(e.target.matches('input,select,textarea'))return;
@@ -1605,22 +1668,22 @@ function afterChange(){
 function renderDeck(){
   const ui=UI[S.lab],d=ui.deck;let h='<div class="drow"><button class="brk" id="brk" aria-pressed="false"><span class="lamp"></span><span id="brkt">Breaker off</span></button>';
   const sl=(id,label,val,out)=>`<label class="sl">${label}<span class="row"><input type="range" id="${id}" min="0" max="100" step="${id==='var'?0.1:1}" value="${val}"><output id="${id}o">${out}</output></span></label>`;
-  if(d.includes('variac'))h+=sl('var',ui.variacLabel||'Variac (3-phase supply)',0,'0 %');
+  if(d.includes('variac'))h+=sl('var',ui.variacLabel||(S.lab==='xf'?'Variac':'Variac (3-phase supply)'),0,'0 %');
   if(d.includes('rh'))h+=sl('rh','Three-phase rheostat (rotor)',100,'CW max');
   if(d.includes('field'))h+=sl('fld',ui.fieldLabel||'Field rheostat',0,'0 %');
   if(d.includes('field2'))h+=sl('fld2',ui.field2Label||'Field rheostat #2',0,'0 %');
   h+='</div><div class="drow"><div class="loads">';
-  if(d.includes('loads'))['A','B','C'].forEach(b=>{h+=`<div class="lbox">R ${b}`;BOXR.forEach((r,i)=>h+=`<button id="lb-${b}${i}" aria-pressed="false" aria-label="Box ${b} ${r} ohm">${r}</button>`);h+='</div>';});
-  if(d.includes('ind')){h+=`<div class="lbox">X<sub>L</sub>`;BOXR.forEach((r,i)=>h+=`<button id="lb-L${i}" aria-pressed="false" aria-label="Inductor ${r} ohm">${r}</button>`);h+='</div>';}
+  const lab1=S.lab==='xf',amp=r=>lab1?`<small>${ampsAt(r)}</small>`:'';
+  if(d.includes('loads'))(lab1?['A']:['A','B','C']).forEach(b=>{h+=`<div class="lbox">${lab1?'R (Ω)':'R '+b}`;BOXR.forEach((r,i)=>h+=`<button id="lb-${b}${i}" aria-pressed="false" aria-label="${lab1?'Resistance':'Box '+b} ${r} ohm">${r}${amp(r)}</button>`);h+='</div>';});
+  if(d.includes('ind')){h+=`<div class="lbox">X<sub>L</sub>${lab1?' (Ω)':''}`;BOXR.forEach((r,i)=>h+=`<button id="lb-L${i}" aria-pressed="false" aria-label="Inductor ${r} ohm">${r}${amp(r)}</button>`);h+='</div>';}
   h+='</div>';
-  if(S.lab==='xf')h+=`<label class="chk">Fine load adjustment <input id="xtrim" type="number" min="90" max="110" step="0.1" value="${S.xfScale*100}" style="width:70px" aria-label="Fine load adjustment percent"> %</label>`;
   if(d.includes('clamp'))h+=`<label class="chk"><input type="checkbox" id="clamp"> Rotor clamp (8905)</label>`;
   h+=`<label class="chk">Fluke 45 <select id="fmode" aria-label="Fluke 45 function"><option value="vac">V~</option><option value="vdc">V⎓</option><option value="ohm">Ω</option><option value="adc">A⎓ (10 A)</option><option value="aac">A~ (10 A)</option></select></label></div>`;
+  if(lab1)h+=`<div class="recbox"><span>${ui.target[S.exp]}</span><button class="btn primary" id="rec">Record</button></div>`;
   $('#deck').innerHTML=h;
   $('#brk').onclick=toggleBreaker;
   const on=(id,f)=>{const e=document.getElementById(id);if(e)e.oninput=f;};
   on('var',e=>{S.variacT=e.target.value/100;});
-  const trim=document.getElementById('xtrim');if(trim)trim.onchange=e=>{const v=Number(e.target.value);if(!Number.isFinite(v)||v<90||v>110){e.target.value=(S.xfScale*100).toFixed(1);return;}S.xfScale=v/100;};
   on('rh',e=>{S.rh=e.target.value/100;syncControls();});
   on('fld',e=>{S.field=e.target.value/100;syncControls();});
   on('fld2',e=>{S.field2=e.target.value/100;syncControls();});
@@ -1630,7 +1693,7 @@ function renderDeck(){
   // readouts
   let r=LAB().shaft.length?`<div class="ro spin"><svg width="86" height="86" viewBox="-45 -45 90 90" aria-label="Shaft"><circle r="42" fill="var(--mod)" stroke="var(--modline)" stroke-width="2"/><g id="discg">${[0,1,2,3,4,5].map(i=>`<rect x="-5" y="-38" width="10" height="26" rx="2" fill="var(--hl)" transform="rotate(${i*60})"/>`).join('')}<circle r="30" fill="none" stroke="var(--modline)" stroke-width="2"/></g><circle r="8" fill="var(--ink)"/></svg></div>`:'';
   ui.tiles.forEach((t,i)=>{r+=`<div class="ro"><div class="k">${t[0]}</div><div class="v${t[2]?' '+t[2]:''}" id="ro${i}">—</div></div>`;});
-  r+=`<div class="ro"><div class="k">&nbsp;</div><button class="btn primary" id="rec" style="width:100%">Record</button></div>`;
+  if(!lab1)r+=`<div class="ro"><div class="k">&nbsp;</div><button class="btn primary" id="rec" style="width:100%">Record</button></div>`;
   $('#ro').innerHTML=r;$('#rec').onclick=record;
   syncControls();
 }
@@ -1638,7 +1701,6 @@ function syncControls(){
   const b=$('#brk');if(!b)return;b.setAttribute('aria-pressed',S.breaker);$('#brkt').textContent=S.breaker?'Breaker on':'Breaker off';
   const set=(id,v,o)=>{const e=document.getElementById(id);if(e){e.value=v;document.getElementById(id+'o').textContent=o;}};
   set('var',S.variacT*100,(S.variac*100).toFixed(1)+' %');
-  const trim=document.getElementById('xtrim');if(trim)trim.value=(S.xfScale*100).toFixed(1);
   set('rh',S.rh*100,S.rh>0.97?'CW max':S.rh<0.03?'CCW 0 Ω':Math.round(S.rh*100)+' %');
   set('fld',S.field*100,Math.round(S.field*100)+' %');set('fld2',S.field2*100,Math.round(S.field2*100)+' %');
   const c=document.getElementById('clamp');if(c)c.checked=S.clamp;$('#fmode').value=S.fluke;
@@ -1691,18 +1753,18 @@ function updateStats(){setT('st-mis',S.mistakes.length);setT('st-inc',S.incident
 function nextRef(){const C=components(goodWires());return EX().ref.find((r,i)=>C.root(r[0])!==C.root(r[1])&&r[2]!=='optional'&&!S.skipped.has(i))||null;}
 function resetBench(keepWires){
   SCOPE.frozen=false;SCOPE.data=null;S.R=null;
-  S.breaker=false;S.variac=S.variacT=0;S.xfScale=1;S.rh=1;S.field=0;S.field2=0;S.omega=0;S.dcIf=0;S.sgIf=0;S.heat={};S.ovt={};
+  S.breaker=false;S.variac=S.variacT=0;S.rh=1;S.field=0;S.field2=0;S.omega=0;S.dcIf=0;S.sgIf=0;S.heat={};S.ovt={};
   S.sw={A:[0,0,0,0,0],B:[0,0,0,0,0],C:[0,0,0,0,0],L:[0,0,0,0,0]};S.clamp=!!EX().clamp;
   if(!keepWires){S.wires=[];S.bad=new Map();}
   Object.assign(S,{t0:null,tEnd:null,mistakes:[],hints:0,incidents:[],placed:0,complete:false,log:[],submitted:null,fault:null,hintPair:null,skipped:new Set(),flags:{},streak:0});
-  once.clear();ctxKey='';undoStack.length=0;syncControls();dimModules();afterChange();
+  once.clear();ctxKey='';undoStack.length=0;if(S.lab==='xf')renderDeck();else syncControls();dimModules();afterChange();
   if(S.lab==='xf'&&!$('#p-scope').hidden)renderScope();
 }
 function setLab(lab,exp){
   S.lab=lab;S.exp=exp||Object.keys(LABS[lab].exps)[0];S.mag={dc:newMag(),sg:newMag()};S.records=[];S.ohms=[];S.revealed=false;
   $('#lab').value=lab;$('#exp').innerHTML=Object.entries(LABS[lab].exps).map(([k,e])=>`<option value="${k}">${cap(e.title)}</option>`).join('');$('#exp').value=S.exp;
   $('#scope-tab').hidden=lab!=='xf';if(lab!=='xf'&&!$('#p-scope').hidden)document.querySelector('[data-t=task]').click();
-  renderBench();renderDeck();vb=[0,0,1250,1180];setVB();
+  renderBench();renderDeck();vb=[0,0,1250,BH()];setVB();
   if(!$('#p-scope').hidden)renderScope();
 }
 function setMode(m){
@@ -1727,7 +1789,7 @@ function renderTask(){
     <p>${S.mode==='challenge'?`${S.wires.length} leads placed. Progress is hidden until you submit.`:S.mode==='fault'?'Progress is hidden. Use the instruments to find the fault.':`${p.done} of ${p.need} connections made${S.bad.size?` · <b style="color:var(--bad)">${S.bad.size} lead${S.bad.size===1?'':'s'} wrong</b>`:''}${S.complete?' · <b style="color:var(--ok)">ready to power</b>':''}`}</p></div>`;
   if(S.mode==='guided'){
     const nx=nextRef();
-    if(nx){const i=ex.ref.indexOf(nx);h+=`<div class="card"><div class="eyb">Next lead · ${i+1} of ${ex.ref.length}</div><div class="big">${cap(desc(nx[0]))}<span class="ar">→</span>${desc(nx[1])}</div>${nx[2]?`<p class="help">${nx[2]}</p>`:''}
+    if(nx){const i=ex.ref.indexOf(nx);h+=`<div class="card"><div class="eyb">Next lead · ${i+1} of ${ex.ref.length}</div><div class="big">${cap(desc(nx[0]))}<span class="ar">→</span>${desc(nx[1])}</div>${nx[2]?`<p class="help">${nx[2]}</p>`:''}${S.lab==='xf'?`<p class="help">On the bench: ${[...new Set([nx[0],nx[1]].map(j=>XWHERE[JK[j].mod]))].join('; ')}.</p>`:''}
       <p class="help">Drag from one glowing jack to the other, or tap one jack then the other.</p><div class="btns"><button class="btn" id="show">Zoom to it</button><button class="btn" id="undo">Undo</button></div></div>`;}
     else if(S.complete)h+=powerCard();
     const C=components(goodWires());
@@ -1738,17 +1800,17 @@ function renderTask(){
     else h+=S.submitted?resultCard():`<div class="card"><p>Wire the bench from the schematic. Nothing is flagged until you submit. Switching on with a dangerous fault costs you dearly.</p><div class="btns"><button class="btn primary" id="submit">Submit wiring</button><button class="btn" id="undo">Undo</button><button class="btn" id="clear">Clear bench</button></div></div>`;
   }
   if(S.mode==='fault')h+=faultCard();
-  if(S.lab==='xf')h+=`<div class="card"><div class="eyb">Oscilloscope · 60 Hz</div><p class="help">View live voltage/current and distorted no-load current.</p><button class="btn" id="open-scope">Open oscilloscope</button></div>`;
-  if(S.lab==='xf'&&!S.complete)h+=`<details class="card"><summary>Lab 1 ratings and procedure · 2026</summary><p class="help">480 VA · 120:120 V · 60 Hz · rated current 4 A. Windings 1–2 and 5–6; 3–4 unused. The reference schematic below follows the course supply choices.</p><ol class="help">${POWER[S.exp].map(t=>`<li>${t}</li>`).join('')}</ol></details>`;
   h+=`<details class="card" ${S.schemOpen===false?'':'open'} id="schemd"><summary>Schematic · ${ex.title}</summary><div class="schem" style="margin-top:6px">${ui.schem(ex)}</div></details>`;
-  h+=`<div class="card"><div class="eyb">Lab log</div><ul class="log" id="log"></ul></div>`;
+  if(S.lab==='xf'){if(!S.complete)h+=`<details class="card"><summary>Power-up steps for this test</summary><ol class="help" style="margin:0;padding-left:18px">${POWER[S.exp].map(t=>`<li>${t}</li>`).join('')}</ol></details>`;
+    h+=`<details class="card"><summary>Lab log</summary><ul class="log" id="log"></ul></details>`;}
+  else h+=`<div class="card"><div class="eyb">Lab log</div><ul class="log" id="log"></ul></div>`;
+  if(S.lab==='xf')h+=`<p class="help">On the real bench, either power meter and either 120 V winding can be the primary. Decide first, then keep to it. Write down your transformer number.</p>`;
   h+=`<p class="help">Drag between jacks to plug a lead. Tap a lead to select it, <kbd>Del</kbd> removes it, <kbd>Ctrl Z</kbd> undoes. Tap the toggle switches on the boxes to add load. <kbd>Ctrl</kbd> + scroll zooms; drag the background to pan.</p>`;
   $('#p-task').innerHTML=h;renderLog();
   const sd=document.getElementById('schemd');if(sd)sd.ontoggle=()=>{S.schemOpen=sd.open;};
   const on=(id,f)=>{const b=document.getElementById(id);if(b)b.onclick=f;};
-  on('open-scope',()=>$('#scope-tab').click());
   on('undo',undo);on('clear',()=>{if(liveBlock())return;S.wires=[];S.bad=new Map();ctxKey='';afterChange();});
-  on('show',()=>{const nx=nextRef();if(!nx)return;const a=JK[nx[0]],b=JK[nx[1]];const x0=Math.min(a.x,b.x)-160,y0=Math.min(a.y,b.y)-140,w=Math.max(Math.abs(a.x-b.x)+320,500);vb=[x0,y0,w,w*1180/1250];setVB();});
+  on('show',()=>{const nx=nextRef();if(!nx)return;const a=JK[nx[0]],b=JK[nx[1]];const x0=Math.min(a.x,b.x)-160,y0=Math.min(a.y,b.y)-140,w=Math.max(Math.abs(a.x-b.x)+320,500);vb=[x0,y0,w,w*BH()/1250];setVB();});
   on('hint',giveHint);on('submit',submit);
   document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>removeWire(+b.dataset.rm));
   document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>answerQuiz(+b.dataset.q));
@@ -1784,7 +1846,7 @@ function resultCard(){const r=S.submitted;
 function shuffleOrder(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function startFault(){
   const fl=UI[S.lab].faults,f=fl[Math.floor(Math.random()*fl.length)],ord=shuffleOrder(f.ch.length);
-  S.exp=f.exp;$('#exp').value=f.exp;S.clamp=!!EX().clamp;syncControls();
+  S.exp=f.exp;$('#exp').value=f.exp;S.clamp=!!EX().clamp;if(S.lab==='xf')renderDeck();else syncControls();
   S.fault={f,answered:false,fixed:false,tries:0,picked:[],order:ord};
   f.apply(EX().ref.map(r=>({a:r[0],b:r[1]}))).forEach(x=>addWire(x.a,x.b,true));
   const good=[];S.bad=new Map();S.wires.forEach(w=>{if(check(good.concat([w])).ok)good.push(w);else S.bad.set(w.id,explain(good,w));});
@@ -1942,7 +2004,7 @@ function frame(t){
 }
 setLab('im','run');setMode('guided');renderRep();updateStats();
 requestAnimationFrame(frame);
-window.VB={version:'5.1.0',xfScopeModel,xfScopeAt,xfScopeSamples,xfEquivalent,xfPredict,xfSweep,xfRegulation,S,LABS,UI,addWire,removeWire,check,progress,explain,goodWires,simStep,setLab,setMode,toggleBreaker,record,ohmReading,hazard,MP,SGP,DCM,XFP,
+window.VB={version:'5.2.0',xfScopeModel,xfScopeAt,xfScopeSamples,xfEquivalent,xfPredict,xfSweep,xfRegulation,S,LABS,UI,addWire,removeWire,check,progress,explain,goodWires,simStep,setLab,setMode,setView,JK,toggleBreaker,record,ohmReading,hazard,MP,SGP,DCM,XFP,
   wireRef(list){list.forEach(r=>addWire(r[0],r[1]));},go(lab,exp,mode){setLab(lab,exp);setMode(mode||'practice');}};
 })();
 </script>

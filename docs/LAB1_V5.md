@@ -1,3 +1,13 @@
+# Lab 1 notes
+
+## Bench layout in v5.2.0
+
+The transformer is a separate numbered unit, not a rack panel. The manual gives its rating (480 VA, 60 Hz, 120:208:120 V) and asks students to note its number. VoltBench draws it on the bench top and uses the virtual bench number as the transformer number. No photograph of the real unit was available, so its terminal arrangement is schematic and should be checked against the laboratory unit.
+
+Variable Inductance is at the top left of the rack and Variable Resistance at the top middle. The panels in the lower rows of the full-rack view follow the general bench arrangement and may differ during Lab 1. Either power meter and either 120 V winding can serve as the primary on the real bench; VoltBench fixes one choice so that its feedback stays specific.
+
+The virtual fine load adjustment described in earlier versions has been removed. With 60 and 120 ohm on both R and L the model gives about 4.24 A at 0.707 lagging. Regulation accepts a loaded point within 0.4 A of the 4 A rating.
+
 # Lab 1 correction in v5.0.0
 
 The primary reference is *Laboratory Manual for ECE 370: Electromechanical Energy Conversion*, A. K. S. Bhat, updated by T. Ilamparithi, University of Victoria, September 2026 revision. Chapter 1, Part 2 and the rendered diagrams 1.7–1.9 were inspected. The manual is copyrighted by the University of Victoria and is not redistributed.
@@ -36,7 +46,7 @@ Nominal synthetic transformer parameters, before the retained ±6% bench variati
 
 These represent a teaching transformer, not a certified model of a specific physical unit. Meter and supply impedances remain part of the simulated readings. Lab 2–4 parameters and bench geometry are retained.
 
-Lab 1's AC inductive load is lossless, matching the manual's assumption. The old 40 Ω resistance in parallel with 40 Ω reactance example draws 4.24 A at 120 V, not 4 A. A labelled virtual fine load adjustment scales both branch admittances together; approximately 94.3% reaches 4 A at the same nominal lagging PF. At 100%, labelled bank values apply. This is a teaching convenience, not an extra control claimed to exist on the physical bench.
+Lab 1's AC inductive load is lossless, matching the manual's assumption. The old 40 Ω resistance in parallel with 40 Ω reactance example draws 4.24 A at 120 V, not 4 A. Versions 5.0 and 5.1 offered a virtual fine adjustment to trim this to 4 A; v5.2.0 removes it.
 
 ## Recording and analysis
 
