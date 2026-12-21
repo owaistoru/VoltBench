@@ -15,11 +15,11 @@ GitHub Pages publishes the root of the `main` branch. `.nojekyll` disables Jekyl
 3. Preserve alternative valid wirings and the distinction between wiring validation and simulated fault behavior.
 4. Add a meaningful regression case and inspect numerical behavior at safe operating points.
 5. Run `npm test`; document model assumptions and remaining limitations.
-6. Publish a new version and keep the CEEA 2027 tag unchanged.
+6. Publish a new version and keep all previous release tags unchanged.
 
 ## Release process
 
-Use `docs/RELEASE_NOTES.md` as the basis for the conference release. The owner approved the MIT licence and public publication for v3.9.0. Commit the reviewed file set, run CI, create an annotated `v3.9.0` tag at that tested commit, and publish a non-prerelease GitHub release with a standalone HTML download, accompanying licence, and source archive. Record asset SHA-256 checksums. For subsequent releases, retain the licence and third-party notices and use a new version identifier.
+Use `docs/RELEASE_NOTES.md` as the basis for the next release. The owner approved MIT licensing and public publication, and later authorized the v5 Lab 1 correction. Commit the reviewed file set, run CI, create an annotated version tag at that tested commit, and publish a non-prerelease GitHub release with a standalone HTML download, accompanying licence, and source archive. Record asset SHA-256 checksums. For subsequent releases, retain the licence and third-party notices and use a new version identifier.
 
 Verify the repository, release, and Pages site through unauthenticated HTTP requests and an unauthenticated browser. Confirm the site contains the expected simulator and that reference wiring and navigation work at the `/VoltBench/` project path. Save the final commit, tag, checksums, CI result, and URLs in the publication record.
 

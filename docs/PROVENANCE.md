@@ -1,5 +1,13 @@
 # Source provenance and version selection
 
+## Current v5.0.0 correction
+
+The owner supplied `VoltBench Wiring Trainerv3.9 (2).html` as the correct starting file and authorized correcting Lab 1 and updating GitHub. Its bytes match the published v3.9.0 snapshot below. The file was retained unchanged in that historical tag; v5.0.0 intentionally changes the transformer model, Lab 1 workflow and analysis, and visible version identification. See [Lab 1 correction notes](LAB1_V5.md). No original Downloads file was edited.
+
+The privately reviewed course manual and student reports are reference inputs, not repository assets. No report names, student identifiers, verbatim report passages, measurements, tables, figures, or PDF files are distributed. Model constants and automated fixtures are synthetic teaching examples.
+
+## Historical v3.9.0 source selection
+
 Review date: 2026-12-21. Scope: the VoltBench HTML variants located in the maintainer's Downloads folder. No original file was edited. No upstream Git history or existing automated test source accompanied these files.
 
 | Local version label | Bytes | SHA-256 |
@@ -12,6 +20,6 @@ Review date: 2026-12-21. Scope: the VoltBench HTML variants located in the maint
 
 The first embedded JavaScript block in v3.9 and the v4.0-named file is identical after newline normalization. V3.9 has a second script implementing lab/test tabs and enhanced rotary controls. V3.9 was selected to preserve that functionality and avoid assigning stability from an inconsistent filename. The distribution version is normalized to semantic version **3.9.0**; this is a new publication identifier, not a claim that a prior tagged release existed.
 
-`index.html` retains all original UI, simulation, experiment definitions, schematics, sound generation, and graphics. All required visual assets are embedded SVG/CSS. Three optional Google Fonts requests remain unchanged. No font binaries or other downloaded assets are redistributed.
+In v3.9.0, `index.html` retains all original UI, simulation, experiment definitions, schematics, sound generation, and graphics. All required visual assets are embedded SVG/CSS. Three optional Google Fonts requests remain unchanged. No font binaries or other downloaded assets are redistributed.
 
-New files surround the application with tests and documentation. The source-integrity test deliberately fixes the reviewed application hash. A future intentional source change must update that hash, the changelog, and validation evidence together after review.
+New files surround the application with tests and documentation. The v3.9.0 source-integrity test fixed that snapshot hash. The current package test checks release/version consistency instead; release assets carry SHA-256 checksums. Intentional source changes require a new version, changelog, and validation evidence.

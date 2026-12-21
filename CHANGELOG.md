@@ -1,5 +1,16 @@
 # Changelog
 
+## 5.0.0 — Lab 1 correction (2026-12-21)
+
+- Check the 2026 course-manual connection diagrams: keep the 120:120 V windings and the existing line-to-line / line-to-neutral supply choices.
+- Revise synthetic transformer magnetizing/core/leakage parameters to yield representative OC and SC operating points; keep machine-lab parameters unchanged.
+- Treat the Lab 1 AC inductance as lossless, as assumed in the manual, and add a clearly identified virtual fine adjustment for rated R–L current.
+- Distinguish loaded, initial no-load, and fixed-variac unloading records. Calculate measured voltage regulation only from matched rated-point pairs.
+- Validate OC/SC operating points before estimating the equivalent circuit. Show winding-resistance records, rated efficiency/regulation predictions, and core/copper-loss curves on the specified 0–4.4 A sweep.
+- Show the Lab 1 procedure before wiring is complete and document the phasor model's oscilloscope/harmonic limitations.
+- Add independent Lab 1 regression checks while retaining all previous browser tests.
+- Preserve the v3.9.0 tag and release. Private student reports and the copyrighted manual are not distributed.
+
 ## 3.9.0 — CEEA 2027 (2026-12-21)
 
 - Preserve the existing v3.9 application byte for byte as `index.html`.

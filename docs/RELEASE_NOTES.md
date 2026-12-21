@@ -1,26 +1,20 @@
-# VoltBench v3.9.0 — CEEA 2027
+# VoltBench v5.0.0 — Lab 1 correction
 
-Stable conference release under the MIT licence.
+This release corrects the transformer model and Lab 1 recording/analysis workflow against the September 2026 course manual, retaining the v3.9 bench interface and the other three labs.
 
-This release preserves the existing v3.9 VoltBench simulator and packages it for reproducible educational use alongside the CEEA 2027 paper. The application source is unchanged; tests, continuous integration, and documentation have been added.
+- Correct representative OC/SC behavior while retaining the verified 120:120 V windings and 4–5 / 4–N supply choices.
+- Apply the lossless-inductor assumption and add a labelled virtual fine adjustment for rated RL current and approximately 0.707 lagging PF.
+- Validate rated OC/SC records and pair loaded/unloaded readings at an unchanged variac setting for regulation.
+- Display winding resistance, rated efficiency/regulation predictions, and core/copper-loss curves over 0–4.4 A.
+- Show procedures before wiring completion and explain remaining waveform limitations.
+- Retain existing regressions and add Lab 1 coverage: 63 checks across package, Chromium and Firefox runs.
 
-- Four lab topics and twelve experiment configurations.
-- Guided, Practice, Challenge, and Fault hunt modes.
-- Single-file static browser demonstration; no server backend or account required.
-- Circuit simulation, machine dynamics, reference wiring, fault explanations, local recording, plots, and report/CSV copying.
-- Automated regression coverage and documented model/accessibility limitations.
-- Copyright (c) 2026 OwaisToru and Dr. Ilamparithi Thirumarai Chelvan.
+[Live demonstration](https://owaistoru.github.io/VoltBench/) · [Source](https://github.com/owaistoru/VoltBench) · [Tests](https://github.com/owaistoru/VoltBench/actions/workflows/test.yml).
 
-Download the source ZIP for the complete application, tests, documentation, and licence. Alternatively, download the standalone HTML together with `LICENSE.txt`, then open the HTML in a browser. Serve the repository's `index.html` using `npm start` if preferred. Optional Google Fonts require a network connection; the simulator works with fallback fonts offline.
+Download the source ZIP for the application, tests, documentation and licence. Alternatively, download the standalone HTML with `LICENSE.txt`. Open it in a browser or run `npm start` in the source directory. Optional Google Fonts have offline fallbacks.
 
-- [Live demonstration](https://owaistoru.github.io/VoltBench/)
-- [Source repository](https://github.com/owaistoru/VoltBench)
-- [Automated tests](https://github.com/owaistoru/VoltBench/actions/workflows/test.yml)
+MIT licence. Copyright (c) 2026 OwaisToru and Dr. Ilamparithi Thirumarai Chelvan.
 
-Local validation: 3 package checks and 48 Chromium/Firefox browser cases passed. Hosted CI is required to pass before tagging this release. The application source remains byte-identical to the reviewed v3.9 file.
+Private student reports, identities, measurements and the copyrighted manual are excluded. Public model parameters and test fixtures are synthetic examples. The linear RMS/phasor model does not reproduce distorted magnetizing current or real oscilloscope/probe measurements. See [Lab 1 notes](https://github.com/owaistoru/VoltBench/blob/v5.0.0/docs/LAB1_V5.md).
 
-Application SHA-256: `d83099fc2aa89c941a0ae0fc7596e99947237176b612c7927cee883cd75d5757`.
-
-This is an educational preparation tool. It does not replace supervised laboratory instruction, real-equipment safety procedures, or validation against physical equipment. See `docs/VALIDATION.md` for tested behavior and limits.
-
-Keep the v3.9.0 tag unchanged when citing the CEEA 2027 paper. Corrections should be published under a new version. No DOI has been assigned.
+The v3.9.0 snapshot is preserved. Cite v5.0.0 for the corrected version; subsequent corrections will use new tags. No DOI is claimed.

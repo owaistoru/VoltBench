@@ -1,15 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { createHash } from 'node:crypto';
 import vm from 'node:vm';
 
 const bytes = await readFile(new URL('../index.html', import.meta.url));
 const html = bytes.toString('utf8');
 
-test('published application preserves the reviewed v3.9 source byte for byte', () => {
-  assert.equal(createHash('sha256').update(bytes).digest('hex'),
-    'd83099fc2aa89c941a0ae0fc7596e99947237176b612c7927cee883cd75d5757');
+test('standalone HTML and package identify the same release', async () => {
+  const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url)));
+  assert.ok(html.includes(`<title>VoltBench v${pkg.version} Wiring Trainer</title>`));
+  assert.ok(html.includes(`version:'${pkg.version}'`));
 });
 
 test('both embedded application scripts parse', () => {

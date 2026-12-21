@@ -1,0 +1,140 @@
+import { test, expect } from '@playwright/test';
+
+async function open(page) {
+  await page.addInitScript(() => { const n=Number(window.name);Math.random=()=>n>0?(n-0.5)/24:0.01; });
+  await page.route(/https:\/\/fonts\.(googleapis|gstatic)\.com\//, r => r.abort());
+  await page.goto('./');
+  await page.waitForFunction(() => window.VB?.S.R);
+}
+
+test('manual supply choices, 120:120 V windings and current-coil short are enforced', async ({ page }) => {
+  await open(page);
+  const result = await page.evaluate(() => {
+    const v = window.VB;
+    return ['xf_oc', 'xf_sc', 'xf_r', 'xf_rl'].map(exp => {
+      v.go('xf', exp);
+      const wires = v.LABS.xf.exps[exp].ref.map(([a,b]) => ({a,b}));
+      const short = exp === 'xf_sc';
+      const wrong = wires.map(w => w.a === 'T2' ? {a:w.a,b:short?'P5':'PN'} : w);
+      return { exp, correct:v.check(wires).ok, wrong:v.check(wrong).ok,
+        return:wires.find(w=>w.a==='T2').b,
+        unused:wires.every(w=>!['T3','T4'].includes(w.a)&&!['T3','T4'].includes(w.b)),
+        secondaryShort:!short||wires.some(w=>w.a==='W2im'&&w.b==='T6') };
+    });
+  });
+  for (const r of result) {
+    expect(r.correct).toBe(true); expect(r.wrong).toBe(false);
+    expect(r.return).toBe(r.exp === 'xf_sc' ? 'PN' : 'P5');
+    expect(r.unused).toBe(true); expect(r.secondaryShort).toBe(true);
+  }
+});
+
+test('OC and SC teaching-model ranges hold for every virtual transformer', async ({ page }) => {
+  await open(page);
+  expect(await page.evaluate(()=>window.VB.version)).toBe('5.0.0');
+  const identities=[];
+  for (const bench of Array.from({length:24},(_,i)=>i+1)) {
+    await page.evaluate(n => { window.name=String(n); },bench);
+    await page.reload(); await page.waitForFunction(()=>window.VB?.S.R);
+    const points=await page.evaluate(()=>{
+      const v=window.VB;
+      const point=(exp,get,target)=>{
+        v.go('xf',exp);v.wireRef(v.LABS.xf.exps[exp].ref);v.toggleBreaker();
+        let lo=0,hi=0.4;if(exp==='xf_oc')hi=0.8;
+        for(let i=0;i<28;i++){
+          v.S.variac=v.S.variacT=(lo+hi)/2;v.simStep(0);
+          if(get(v.S.R)<target)lo=v.S.variac;else hi=v.S.variac;
+        }
+        return {V1:v.S.R.w.w1.V,I1:v.S.R.w.w1.I,P1:v.S.R.w.w1.P,V2:v.S.R.w.w2.V,on:v.S.breaker};
+      };
+      return {identity:v.XFP.R1,oc:point('xf_oc',r=>r.w.w1.V,120),sc:point('xf_sc',r=>r.w.w2.I,4)};
+    });
+    identities.push(points.identity);
+    expect(points.oc.on).toBe(true); expect(points.sc.on).toBe(true);
+    expect(points.oc.I1).toBeGreaterThan(0.10); expect(points.oc.I1).toBeLessThan(0.16);
+    expect(points.oc.P1).toBeGreaterThan(7); expect(points.oc.P1).toBeLessThan(10);
+    expect(points.oc.V2).toBeGreaterThan(119); expect(points.oc.V2).toBeLessThan(121);
+    expect(points.sc.V1).toBeGreaterThan(18); expect(points.sc.V1).toBeLessThan(22);
+    expect(points.sc.P1).toBeGreaterThan(18); expect(points.sc.P1).toBeLessThan(24);
+  }
+  expect(new Set(identities).size).toBe(24);
+});
+
+test('equivalent circuit and independent phasor/loss predictions reject invalid measurements', async ({ page }) => {
+  await open(page);
+  const r=await page.evaluate(()=>{
+    const v=window.VB;
+    // Synthetic analytical fixture: Rc=1800, Xm=1100, Req=1.3, Xeq=4.8.
+    const records=[{test:'Open-circuit',V1:120,I1:Math.hypot(120/1800,120/1100),P1:8,V2:120,I2:0},
+      {test:'Short-circuit',V1:4*Math.hypot(1.3,4.8),I1:4,P1:16*1.3,V2:0,I2:4}];
+    const e=v.xfEquivalent(records),u=v.xfPredict(e.p,4,1),l=v.xfPredict(e.p,4,Math.SQRT1_2),s=v.xfSweep(e.p);
+    const bad=v.xfEquivalent([{...records[0],I1:0},records[1]]);
+    const low=v.xfEquivalent([{...records[0],V1:60},records[1]]);
+    return {p:e.p,u,l,s,bad:bad.need,low:low.need};
+  });
+  expect(r.p.Rc).toBeCloseTo(1800,8); expect(r.p.Xm).toBeCloseTo(1100,8);
+  expect(r.p.Req).toBeCloseTo(1.3,8); expect(r.p.Xeq).toBeCloseTo(4.8,8);
+  expect(r.u.eff).toBeCloseTo(480/(480+8+20.8),10);
+  expect(r.u.reg).toBeCloseTo(100*(Math.hypot(125.2,19.2)-120)/120,10);
+  expect(r.l.eff).toBeLessThan(r.u.eff); expect(r.l.reg).toBeGreaterThan(r.u.reg);
+  expect(r.s).toHaveLength(12); expect(r.s[0].I).toBe(0); expect(r.s[0].eff).toBe(0);
+  expect(r.s.at(-1).I).toBeCloseTo(4.4,10); expect(r.s.every(p=>p.Pc===8)).toBe(true);
+  expect(r.bad.length).toBeGreaterThan(0); expect(r.low.length).toBeGreaterThan(0);
+});
+
+test('fine trim reaches rated RL current at 0.707 lagging without affecting other labs', async ({ page }) => {
+  await open(page);
+  await page.evaluate(()=>{window.VB.go('xf','xf_rl');window.VB.wireRef(window.VB.LABS.xf.exps.xf_rl.ref);});
+  await page.locator('#xtrim').fill('94.3'); await page.locator('#xtrim').press('Tab');
+  const r=await page.evaluate(()=>{
+    const v=window.VB;v.toggleBreaker();v.S.sw.A=[0,1,1,0,0];v.S.sw.L=[0,1,1,0,0];
+    let lo=0.5,hi=0.8;
+    for(let i=0;i<30;i++){v.S.variac=v.S.variacT=(lo+hi)/2;v.simStep(0);if(v.S.R.w.w2.V<120)lo=v.S.variac;else hi=v.S.variac;}
+    return {I:v.S.R.w.w2.I,pf:v.S.R.w.w2.P/(v.S.R.w.w2.V*v.S.R.w.w2.I),on:v.S.breaker};
+  });
+  expect(r.on).toBe(true); expect(r.I).toBeCloseTo(4,2); expect(r.pf).toBeCloseTo(Math.SQRT1_2,3);
+  await page.evaluate(()=>window.VB.go('im','run'));
+  await expect(page.locator('#xtrim')).toHaveCount(0);
+});
+
+test('UI preserves OC/SC measurements, pairs unloading and renders predictions/loss curves', async ({ page }) => {
+  await open(page);
+  await page.locator('#labtabs [data-v="xf"]').click();
+  await page.locator('#modes [data-m="practice"]').click();
+  for (const exp of ['xf_oc','xf_sc','xf_r','xf_rl']) {
+    await page.locator(`#exptabs [data-v="${exp}"]`).click();
+    await page.locator('#clear').click();
+    await page.evaluate(exp=>{
+      const v=window.VB;v.wireRef(v.LABS.xf.exps[exp].ref);v.toggleBreaker();
+      if(exp==='xf_r')v.S.sw.A=[0,0,0,0,1];
+      if(exp==='xf_rl'){v.S.sw.A=[0,1,1,0,0];v.S.sw.L=[0,1,1,0,0];v.S.xfScale=4/(3*Math.SQRT2);}
+      const read=r=>exp==='xf_sc'?r.w.w2.I:exp==='xf_oc'?r.w.w1.V:r.w.w2.V;
+      const target=exp==='xf_sc'?4:120;let lo=0,hi=exp==='xf_sc'?0.4:0.9;
+      for(let i=0;i<30;i++){v.S.variac=v.S.variacT=(lo+hi)/2;v.simStep(0);if(read(v.S.R)<target)lo=v.S.variac;else hi=v.S.variac;}
+    },exp);
+    await page.locator('#rec').click();
+    if(exp==='xf_r'||exp==='xf_rl'){
+      await page.evaluate(()=>{const v=window.VB;v.S.sw.A.fill(0);v.S.sw.L.fill(0);v.simStep(0);});
+      await page.locator('#rec').click();
+    }
+    await page.evaluate(()=>{if(window.VB.S.breaker)window.VB.toggleBreaker();});
+  }
+  const r=await page.evaluate(()=>({records:window.VB.S.records.length,eq:window.VB.UI.xf.eqc(),reg:window.VB.xfRegulation(window.VB.S.records)}));
+  expect(r.records).toBe(6); expect(r.eq.p).toBeTruthy(); expect(r.reg).toHaveLength(2);
+  expect(r.reg[0].reg).toBeGreaterThan(3); expect(r.reg[1].reg).toBeGreaterThan(r.reg[0].reg);
+  await page.locator('[data-t="data"]').click();
+  await expect(page.locator('#p-data')).toContainText('Approximate circuit predictions');
+  await page.locator('[data-py="loss"]').click();
+  await expect(page.locator('#p-data svg[aria-label="Core and copper losses"]')).toHaveCount(1);
+  await expect(page.locator('#p-data')).toContainText('Core loss (rated OC)');
+  await expect(page.locator('#p-data')).toContainText('does not reproduce the distorted');
+});
+
+test('regulation refuses re-adjusted supply and non-rated pairs', async ({ page }) => {
+  await open(page);
+  const r=await page.evaluate(()=>{
+    const v=window.VB,fl={test:'R load',stage:'Loaded',I2:4,V2:120,setting:0.62},nl={test:'R load',stage:'After unloading',I2:0,V2:127,setting:0.62};
+    return {good:v.xfRegulation([fl,nl]),changed:v.xfRegulation([fl,{...nl,setting:0.60}]),light:v.xfRegulation([{...fl,I2:2},nl])};
+  });
+  expect(r.good[0].reg).toBeCloseTo(100*7/120,10); expect(r.changed).toHaveLength(0); expect(r.light).toHaveLength(0);
+});

@@ -14,6 +14,7 @@ The application is a single HTML file containing its JavaScript, styles, SVG ben
 - Interactive patch leads, wiring explanations, reference schematics, instrument ranges, and simulated safety incidents.
 - AC phasor and DC circuit solutions, machine dynamics, and variable bench parameters.
 - Operating-point recording, plots, equivalent-circuit calculations, CSV copying, and session reports.
+- Lab 1 v5 corrections: representative transformer parameters, rated-point validation, fine R–L load adjustment, paired unloading/regulation, and efficiency/loss predictions.
 - Optional sound, local achievements, and experience points.
 
 ## Run VoltBench
@@ -60,7 +61,7 @@ npm test
 
 On Linux CI, install browser system dependencies with `npx playwright install --with-deps chromium firefox`.
 
-The suite covers all twelve reference configurations on virtual benches 1, 12, and 24 in Chromium and Firefox; UI mode changes; pointer wiring; power-up and live-rewiring checks; short-circuit protection; transformer response and real-power balance; induction-motor acceleration; DC-generator excitation; resistance readings; data export; and offline operation. It also checks source integrity and parses both embedded scripts. See [validation](docs/VALIDATION.md) for scope and results.
+The suite covers all twelve reference configurations on virtual benches 1, 12, and 24 in Chromium and Firefox; UI mode changes; pointer wiring; power-up and live-rewiring checks; short-circuit protection; transformer response and real-power balance; induction-motor acceleration; DC-generator excitation; resistance readings; data export; and offline operation. Lab 1 tests additionally check all 24 virtual transformers at rated OC/SC points, independent phasor/loss formula fixtures, manual supply choices, fine load adjustment, and paired unloading. Package checks verify version consistency and parse both embedded scripts. See [validation](docs/VALIDATION.md) for scope and results.
 
 ## Project structure
 
@@ -75,9 +76,11 @@ The suite covers all twelve reference configurations on virtual benches 1, 12, a
 
 ## Version and reproducibility
 
-This distribution is **v3.9.0**, the stable version for the CEEA 2027 paper. Its `index.html` is an unchanged copy of the reviewed v3.9 application. The separately named v4.0 file found during review contains the same core simulator but lacks v3.9's additional navigation and rotary-control script. See [provenance](docs/PROVENANCE.md) for exact hashes and selection rationale.
+The current version is **v5.0.0**, correcting Lab 1 against the September 2026 course manual. It retains the v3.9 bench interface and the other three laboratories. See [Lab 1 changes and validation](docs/LAB1_V5.md) for the verified supply/winding choices, revised model, measurement workflow, and remaining limits.
 
-For reproducibility, cite the [versioned CEEA 2027 release](https://github.com/owaistoru/VoltBench/releases/tag/v3.9.0) rather than a moving branch. Download its source ZIP for the application, embedded assets, tests, documentation, and licence, or obtain the standalone HTML together with `LICENSE.txt`. Do not move or replace the conference release tag. Publish corrections under a new version.
+For a current manuscript, cite the [v5.0.0 release](https://github.com/owaistoru/VoltBench/releases/tag/v5.0.0). The original [v3.9.0 conference snapshot](https://github.com/owaistoru/VoltBench/releases/tag/v3.9.0) remains available for historical reproducibility and contains the earlier Lab 1 model. Do not treat its earlier software checks as validation against the course manual. Do not move or replace either tag; publish subsequent corrections as a new version.
+
+Download the release source ZIP for the application, embedded assets, tests, documentation, and licence, or obtain the standalone HTML together with `LICENSE.txt`. The demonstration follows `main`; versioned release downloads preserve the exact cited software.
 
 ## Privacy and third-party material
 
