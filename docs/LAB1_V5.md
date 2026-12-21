@@ -1,10 +1,12 @@
 # Lab 1 notes
 
-## Bench layout in v5.2.0
+## Bench layout in v6.1.0
 
-The transformer is a separate numbered unit, not a rack panel. The manual gives its rating (480 VA, 60 Hz, 120:208:120 V) and asks students to note its number. VoltBench draws it on the bench top and uses the virtual bench number as the transformer number. No photograph of the real unit was available, so its terminal arrangement is schematic and should be checked against the laboratory unit.
+The transformer is an EMS 8512 rack panel in the second row on the left, directly under Variable Inductance (EMS 8510). Its terminals, taps and rating follow photographs of the laboratory bench: 1-2 is 120 V at 4 A; 3-7-8-4 is 208 V at 2.3 A, tapped as 104, 76 and 28 V; 5-9-6 is 120 V at 4 A with a centre tap. Lab 1 uses 1-2 and 5-6 only. Version 5.2.0 wrongly showed the transformer as a separate bench-top unit.
 
-Variable Inductance is at the top left of the rack and Variable Resistance at the top middle. The panels in the lower rows of the full-rack view follow the general bench arrangement and may differ during Lab 1. Either power meter and either 120 V winding can serve as the primary on the real bench; VoltBench fixes one choice so that its feedback stays specific.
+Each winding section is a coupled winding whose turns, resistance and leakage reactance are proportional shares of the full winding, so the full windings behave as before. The full-rack view follows the same photographs; the bottom row is not visible in them and is left blank. The virtual bench number is used as the transformer number. The photographs are not distributed.
+
+Either power meter and either 120 V winding can serve as the primary on the real bench; VoltBench fixes one choice so that its feedback stays specific.
 
 The virtual fine load adjustment described in earlier versions has been removed. With 60 and 120 ohm on both R and L the model gives about 4.24 A at 0.707 lagging. Regulation accepts a loaded point within 0.4 A of the 4 A rating.
 

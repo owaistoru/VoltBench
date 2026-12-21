@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 const experiments = [
   ['xf', 'xf_oc'], ['xf', 'xf_sc'], ['xf', 'xf_r'], ['xf', 'xf_rl'],
   ['im', 'run'], ['im', 'br'], ['sg', 'sg_load'], ['sg', 'sg_sc'],
-  ['dg', 'dg_mag'], ['dg', 'dg_sep'], ['dg', 'dg_shunt'], ['dg', 'dg_ra']
+  ['dg', 'dm_ra'], ['dg', 'dm_mag'], ['dg', 'dm_load']
 ];
 
 async function openBench(page, bench = 1) {
@@ -190,7 +190,7 @@ test('DC generator voltage rises with excitation at a prescribed 1800 rpm', asyn
   await openBench(page);
   const result = await page.evaluate(() => {
     const v = window.VB;
-    v.go('dg', 'dg_mag'); v.wireRef(v.LABS.dg.exps.dg_mag.ref); v.toggleBreaker();
+    v.go('dg', 'dm_mag'); v.wireRef(v.LABS.dg.exps.dm_mag.ref); v.toggleBreaker();
     const sample = field => {
       v.S.field = field; v.S.omega = 1800 * Math.PI / 30;
       for (let i = 0; i < 8; i++) v.simStep(0);
@@ -208,7 +208,7 @@ test('ohmmeter agrees with the DC field resistance parameter', async ({ page }) 
   await openBench(page);
   const result = await page.evaluate(() => {
     const v = window.VB;
-    v.go('dg', 'dg_mag');
+    v.go('dg', 'dm_mag');
     v.addWire('DV', 'M1'); v.addWire('DC', 'M2');
     v.S.fluke = 'ohm';
     return { actual: v.ohmReading(), expected: v.DCM.Rf };
@@ -232,7 +232,7 @@ test('challenge submission and fault diagnosis remain interactive', async ({ pag
 
 test('offline operation and local preferences survive reload', async ({ page, context }) => {
   await openBench(page);
-  await page.locator('#snd').click();
+  await page.locator('#snd').click(); await page.locator('#mute').click();
   await page.reload();
   await expect(page.locator('#snd')).toHaveText('Sound off');
   await context.setOffline(true);
@@ -257,4 +257,17 @@ test('standalone HTML opens from disk with the network offline', async ({ page, 
     v.toggleBreaker(); v.S.variac = v.S.variacT = 0.25; v.simStep(1 / 180);
     return v.S.R.w.w1.V > 40;
   })).toBe(true);
+});
+
+test('shop Flukes, digital meters and fuses still work beside the Lab 1 layout', async ({ page }) => {
+  await openBench(page);
+  await page.locator('#labtabs [data-v="xf"]').click(); await page.locator('#modes [data-m="practice"]').click();
+  await page.locator('[data-t="shop"]').click(); await page.locator('#buyfl').click();
+  await expect(page.locator('#m-fx1')).toBeVisible();
+  const below=await page.evaluate(()=>window.VB.JK.X1V.y>window.VB.JK.T2.y); expect(below).toBe(true);
+  await page.locator('#viewseg [data-view="rack"]').click(); await expect(page.locator('#mstyle')).toHaveCount(1);
+  const r=await page.evaluate(()=>{const v=window.VB;v.S.shop=['fx1'];v.wireRef(v.LABS.xf.exps.xf_oc.ref);
+    v.addWire('X1A','P4');v.addWire('X1C','P5');v.toggleBreaker();document.querySelectorAll('#mbtn button')[0]?.click();
+    v.S.variac=v.S.variacT=0.5;for(let i=0;i<20;i++)v.simStep(1/180);return {fuse:!!v.S.fuse.fx1A,on:v.S.breaker,last:v.S.lastFault?.kind};});
+  expect(r.last).toBeTruthy();
 });
