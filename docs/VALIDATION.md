@@ -2,11 +2,11 @@
 
 Prepared 2026-12-21 for distribution v3.9.0. Original application SHA-256: `d83099fc2aa89c941a0ae0fc7596e99947237176b612c7927cee883cd75d5757`.
 
-**Local result: PASS — 3 package checks and 48 browser cases passed, with no failed or skipped cases.** The final browser run completed in 35.5 seconds. Remote CI and post-publication checks remain pending.
+**Local result: PASS — 3 package checks and 48 browser cases passed, with no failed or skipped cases.** The application browser run completed in 35.5 seconds. The original application remained unchanged when the approved licence and publication documentation were finalized.
 
 ## Environment and commands
 
-Local validation uses Windows, Node.js 22.20.0, npm 10.9.3, and Playwright Test 1.66.1 with its Chromium and Firefox browsers. The development dependency installation reported zero npm audit vulnerabilities at preparation time. GitHub Actions is configured for Ubuntu 24.04 and Node.js 22; hosted CI cannot run until the repository content is uploaded.
+Local validation uses Windows, Node.js 22.20.0, npm 10.9.3, and Playwright Test 1.66.1 with its Chromium and Firefox browsers. The development dependency installation reported zero npm audit vulnerabilities at preparation time. GitHub Actions runs the suite on Ubuntu 24.04 and Node.js 22; see the [hosted test results](https://github.com/owaistoru/VoltBench/actions/workflows/test.yml).
 
 ```sh
 npm ci
@@ -40,4 +40,4 @@ The checks support software functionality and selected physical plausibility. Th
 
 The application retains its existing `window.VB` interface. Core tests use this interface to set up repeatable states without modifying the shipped HTML. UI interactions are exercised separately; direct-state model checks do not claim to reproduce every manual operating gesture.
 
-Publication, remote CI, GitHub Pages deployment, release creation, and unauthenticated verification remain pending owner approval. Record their final results separately after publication.
+The release procedure requires a passing hosted CI run before the conference tag is created. Public repository, Pages demonstration, release metadata, downloadable assets, and unauthenticated browser checks are recorded separately in the publication record. These deployment checks are distinct from the local regression results above.

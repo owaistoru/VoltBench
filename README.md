@@ -28,7 +28,9 @@ npm start
 
 Open <http://127.0.0.1:4173/VoltBench/>. No `npm install` is needed to serve the application.
 
-For HTTPS hosting, publish `index.html` to a static host or an institution's learning management system. GitHub Pages can serve this file directly. The planned project site is <https://owaistoru.github.io/VoltBench/>; publication and licence approval are pending in this preparation copy.
+**Live demonstration:** <https://owaistoru.github.io/VoltBench/>.
+
+For your own HTTPS hosting, publish `index.html` to a static host or an institution's learning management system. GitHub Pages can serve this file directly. Keep the accompanying `LICENSE` and third-party notices when redistributing the application.
 
 ## First session
 
@@ -73,9 +75,9 @@ The suite covers all twelve reference configurations on virtual benches 1, 12, a
 
 ## Version and reproducibility
 
-This distribution is prepared as **v3.9.0** for the CEEA 2027 paper. Its `index.html` is an unchanged copy of the reviewed v3.9 application. The separately named v4.0 file found during review contains the same core simulator but lacks v3.9's additional navigation and rotary-control script. See [provenance](docs/PROVENANCE.md) for exact hashes and selection rationale.
+This distribution is **v3.9.0**, the stable version for the CEEA 2027 paper. Its `index.html` is an unchanged copy of the reviewed v3.9 application. The separately named v4.0 file found during review contains the same core simulator but lacks v3.9's additional navigation and rotary-control script. See [provenance](docs/PROVENANCE.md) for exact hashes and selection rationale.
 
-For reproducibility, cite the versioned release rather than a moving branch. The planned release address is <https://github.com/owaistoru/VoltBench/releases/tag/v3.9.0>; it is not yet published in this preparation copy. Do not move or replace the conference release tag after publication. Publish corrections under a new version.
+For reproducibility, cite the [versioned CEEA 2027 release](https://github.com/owaistoru/VoltBench/releases/tag/v3.9.0) rather than a moving branch. Download its source ZIP for the application, embedded assets, tests, documentation, and licence, or obtain the standalone HTML together with `LICENSE.txt`. Do not move or replace the conference release tag. Publish corrections under a new version.
 
 ## Privacy and third-party material
 
@@ -85,7 +87,11 @@ Equipment names and model numbers identify the laboratory context. Lab-Volt/Fest
 
 ## Licence
 
-**No software licence has been applied to this preparation copy.** MIT is the proposed licence, subject to the copyright holder's approval. Public access alone does not grant a general reuse licence. This section will be finalized, and a `LICENSE` file added, only after approval. Third-party names and materials are subject to their owners' rights.
+VoltBench is distributed under the [MIT licence](LICENSE).
+
+Copyright (c) 2026 **OwaisToru and Dr. Ilamparithi Thirumarai Chelvan**.
+
+You may use, modify, and redistribute the software subject to the licence's notice requirements. Third-party names and materials remain subject to their owners' rights and any applicable separate terms; see [third-party notices](docs/THIRD_PARTY_NOTICES.md).
 
 ## Maintenance and contributions
 

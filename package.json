@@ -1,6 +1,7 @@
 {
   "name": "voltbench",
   "version": "3.9.0",
+  "license": "MIT",
   "private": true,
   "description": "Browser-based electrical machines wiring practice for education",
   "scripts": {

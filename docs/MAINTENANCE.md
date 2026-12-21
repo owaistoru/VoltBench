@@ -4,7 +4,7 @@
 
 Copy `index.html` to any static host, including an LMS. The app has no server-side component. Keep the source UTF-8 and serve it as `text/html; charset=utf-8`. HTTPS is recommended for clipboard behavior. Do not inject a roster, names, grades, credentials, or institutional documents into a public build.
 
-GitHub Pages can publish the root of the `main` branch. `.nojekyll` disables Jekyll processing. Enable Pages only after the publication approval; Pages can expose a site publicly, including in some private-repository configurations. The intended site is `https://owaistoru.github.io/VoltBench/`.
+GitHub Pages publishes the root of the `main` branch. `.nojekyll` disables Jekyll processing. The demonstration is at `https://owaistoru.github.io/VoltBench/`.
 
 ## Modifying an experiment
 
@@ -19,7 +19,7 @@ GitHub Pages can publish the root of the `main` branch. `.nojekyll` disables Jek
 
 ## Release process
 
-Use `docs/RELEASE_NOTES.md` as the basis for the conference release. After approval, finalize the README licence and publication status, add the approved `LICENSE`, and commit the reviewed file set. Run CI, create an annotated `v3.9.0` tag at that tested commit, and publish a non-prerelease GitHub release with a standalone HTML download and source archive. Record asset SHA-256 checksums.
+Use `docs/RELEASE_NOTES.md` as the basis for the conference release. The owner approved the MIT licence and public publication for v3.9.0. Commit the reviewed file set, run CI, create an annotated `v3.9.0` tag at that tested commit, and publish a non-prerelease GitHub release with a standalone HTML download, accompanying licence, and source archive. Record asset SHA-256 checksums. For subsequent releases, retain the licence and third-party notices and use a new version identifier.
 
 Verify the repository, release, and Pages site through unauthenticated HTTP requests and an unauthenticated browser. Confirm the site contains the expected simulator and that reference wiring and navigation work at the `/VoltBench/` project path. Save the final commit, tag, checksums, CI result, and URLs in the publication record.
 
