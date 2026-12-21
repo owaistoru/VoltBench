@@ -1,5 +1,14 @@
 # Changelog
 
+## 6.1.0 — Real transformer panel, DC machine lab and protection (2026-12-21)
+
+- Draw the Lab 1 transformer as the real EMS 8512 rack panel, from photographs of the bench: second row, under Variable Inductance, with all nine terminals, the 208 V and centre taps, and the number plate. This corrects v5.2.0, which showed it as a separate bench-top unit.
+- Model the taps: 104 + 76 + 28 V on winding 3-4 and 60 + 60 V on winding 5-6. Winding totals and Lab 1 results are unchanged.
+- Match the full-rack view to the Lab 1 photographs and correct the Variable Inductance module number to 8510.
+- Colour Lab 1 leads as on the bench: blue from the supply, red elsewhere.
+- Replace the Lab 4 DC generator tests with the current manual's DC machine experiment: armature resistance, magnetization curve, and separately excited motor load test.
+- Add the instrument shop (extra Fluke 45 multimeters), digital DC and AC meters, fused current inputs, a fault screen that traces the short-circuit path, and a gentler sound set with volume control.
+
 ## 5.2.0 — Lab 1 bench matches the laboratory (2026-12-21)
 
 - Draw the transformer as a separate, numbered unit on the bench top. It was shown as a rack panel with a module number, which does not exist on the ECE 370 bench.

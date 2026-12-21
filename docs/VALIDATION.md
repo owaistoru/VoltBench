@@ -1,6 +1,10 @@
 # Validation record
 
-## Current v5.2.0
+## Current v6.1.0
+
+Tested on Linux with Node.js 22 and Chromium: 3 package checks and 38 browser cases passed. Firefox runs in the hosted workflow. The suite covers the eleven current references, including the three DC machine tests, on benches 1, 12 and 24. New cases check the transformer panel position, its nine terminals, the tap voltages against the nameplate, rejection of a lead on an unused tap, and a shop multimeter with a fused input.
+
+## v5.2.0
 
 The v5.2.0 layout change was tested on Linux with Node.js 22 and Chromium: 3 package checks and 37 browser cases passed. Firefox runs in the hosted workflow. New cases check the equipment shown in each Lab 1 view, the transformer's position outside the rack, pointer wiring in both views, leads surviving a view change, meter displays against solver readings, and the 60/120 ohm R-L point. The fine-adjustment case was removed with that control.
 

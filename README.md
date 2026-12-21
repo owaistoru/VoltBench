@@ -8,14 +8,15 @@ The application is a single HTML file containing its JavaScript, styles, SVG ben
 
 ## Features
 
-- Four laboratory topics: single-phase transformers, induction motors, synchronous generators, and DC generators.
-- Twelve experiment configurations covering open- and short-circuit tests, loading, blocked-rotor operation, magnetization, shunt generation, and armature resistance.
+- Four laboratory topics: single-phase transformers, induction motors, synchronous generators, and DC machines.
+- Eleven tests covering open- and short-circuit tests, loading, blocked-rotor operation, armature resistance, magnetization, and a separately excited motor load test, with fourteen fault cases.
+- Simulated breaker trips and blown multimeter fuses, with an explanation and the short-circuit path. Optional digital meters and extra multimeters.
 - Guided, Practice, Challenge, and Fault hunt modes.
 - Interactive patch leads, wiring explanations, reference schematics, instrument ranges, and simulated safety incidents.
 - AC phasor and DC circuit solutions, machine dynamics, and variable bench parameters.
 - Operating-point recording, plots, equivalent-circuit calculations, CSV copying, and session reports.
 - Lab 1 v5 corrections: representative transformer parameters, rated-point validation, paired unloading/regulation, and efficiency/loss predictions.
-- Lab 1 bench view: the transformer as a separate bench-top unit, only the equipment the lab uses, and an optional full-rack view.
+- Lab 1 bench view: the EMS 8512 transformer panel with its taps, only the equipment the lab uses, and an optional full-rack view.
 - Lab 1 oscilloscope: live voltage/current traces, distorted no-load current, primary/secondary probes, timebase/scales, freeze, THD/crest factor and CSV/SVG downloads.
 - Optional sound, local achievements, and experience points.
 
@@ -63,7 +64,7 @@ npm test
 
 On Linux CI, install browser system dependencies with `npx playwright install --with-deps chromium firefox`.
 
-The suite covers all twelve reference configurations on virtual benches 1, 12, and 24 in Chromium and Firefox; UI mode changes; pointer wiring; power-up and live-rewiring checks; short-circuit protection; transformer response and real-power balance; induction-motor acceleration; DC-generator excitation; resistance readings; data export; and offline operation. Lab 1 tests additionally check all 24 virtual transformers at rated OC/SC points, independent phasor/loss formula fixtures, manual supply choices, the bench layout in both views, and paired unloading. Scope tests verify waveform RMS/power, odd harmonics, voltage-dependent distortion, live meter agreement, controls and offline exports. Package checks verify version consistency and parse both embedded scripts. See [validation](docs/VALIDATION.md) for scope and results.
+The suite covers all eleven reference configurations on virtual benches 1, 12, and 24 in Chromium and Firefox; UI mode changes; pointer wiring; power-up and live-rewiring checks; short-circuit protection; transformer response and real-power balance; induction-motor acceleration; DC-generator excitation; resistance readings; data export; and offline operation. Lab 1 tests additionally check all 24 virtual transformers at rated OC/SC points, independent phasor/loss formula fixtures, manual supply choices, the bench layout in both views, and paired unloading. Scope tests verify waveform RMS/power, odd harmonics, voltage-dependent distortion, live meter agreement, controls and offline exports. Package checks verify version consistency and parse both embedded scripts. See [validation](docs/VALIDATION.md) for scope and results.
 
 ## Project structure
 
@@ -78,9 +79,9 @@ The suite covers all twelve reference configurations on virtual benches 1, 12, a
 
 ## Version and reproducibility
 
-The current version is **v5.2.0**, which matches the Lab 1 bench layout to the laboratory. It builds on the v5.1.0 [Lab 1 oscilloscope](docs/OSCILLOSCOPE.md) and the v5.0.0 correction against the September 2026 course manual. It retains the v3.9 bench interface and the other three laboratories. See [Lab 1 changes and validation](docs/LAB1_V5.md) for the verified supply/winding choices, revised model, measurement workflow, and remaining limits.
+The current version is **v6.1.0**. It draws the Lab 1 transformer as the real rack panel and replaces the DC generator tests with the DC machine experiment of the current course manual. It keeps the [Lab 1 oscilloscope](docs/OSCILLOSCOPE.md) and the Lab 1 corrections of v5. See [Lab 1 changes and validation](docs/LAB1_V5.md) for the verified supply/winding choices, revised model, measurement workflow, and remaining limits.
 
-For a current manuscript, cite the [v5.1.0 release](https://github.com/owaistoru/VoltBench/releases/tag/v5.1.0). The original [v3.9.0 conference snapshot](https://github.com/owaistoru/VoltBench/releases/tag/v3.9.0) remains available for historical reproducibility and contains the earlier Lab 1 model. Do not treat its earlier software checks as validation against the course manual. Do not move or replace either tag; publish subsequent corrections as a new version.
+For a current manuscript, cite v6.1.0, the version on `main`. The original [v3.9.0 conference snapshot](https://github.com/owaistoru/VoltBench/releases/tag/v3.9.0) remains available for historical reproducibility and contains the earlier Lab 1 model. Do not treat its earlier software checks as validation against the course manual. Do not move or replace either tag; publish subsequent corrections as a new version.
 
 Download the release source ZIP for the application, embedded assets, tests, documentation, and licence, or obtain the standalone HTML together with `LICENSE.txt`. The demonstration follows `main`; versioned release downloads preserve the exact cited software.
 

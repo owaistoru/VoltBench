@@ -31,7 +31,7 @@ test('manual supply choices, 120:120 V windings and current-coil short are enfor
 
 test('OC and SC teaching-model ranges hold for every virtual transformer', async ({ page }) => {
   await open(page);
-  expect(await page.evaluate(()=>window.VB.version)).toBe('5.2.0');
+  expect(await page.evaluate(()=>window.VB.version)).toBe('6.1.0');
   const identities=[];
   for (const bench of Array.from({length:24},(_,i)=>i+1)) {
     await page.evaluate(n => { window.name=String(n); },bench);
@@ -94,21 +94,36 @@ test('bank switches 60 and 120 ohm on R and L give 0.707 lagging near rated curr
   await expect(page.locator('#xtrim')).toHaveCount(0); // no such control exists on the bench
 });
 
-test('Lab 1 shows only its own equipment, with the transformer outside the rack', async ({ page }) => {
+test('Lab 1 shows its own equipment, with the transformer panel under Variable Inductance', async ({ page }) => {
   await open(page);
   await page.locator('#labtabs [data-v="xf"]').click();
-  await expect(page.locator('#bench .mod')).toHaveCount(7);
-  for (const id of ['w1','w2','fluke','ind','vrA','ps','xf']) await expect(page.locator('#m-'+id)).toBeVisible();
+  await expect(page.locator('#bench .mod:not([aria-hidden])')).toHaveCount(7);
   const box=async id=>page.locator(`#m-${id} > rect`).first().boundingBox();
   for (const view of ['setup','rack']) {
     await page.locator(`#viewseg [data-view="${view}"]`).click();
     const [ind,vr,xf]=[await box('ind'),await box('vrA'),await box('xf')];
-    expect(ind.x).toBeLessThan(vr.x); expect(Math.abs(ind.y-vr.y)).toBeLessThan(1); // inductance left, resistance middle, same row
-    expect(xf.y).toBeGreaterThan(ind.y+ind.height);
+    expect(ind.x).toBeLessThan(vr.x); expect(Math.abs(ind.y-vr.y)).toBeLessThan(1);
+    expect(Math.abs(xf.x-ind.x)).toBeLessThan(1); expect(xf.y).toBeGreaterThan(ind.y+ind.height-1); // same column, next row
   }
   await expect(page.locator('#m-acam')).toBeVisible();
   await page.locator('#labtabs [data-v="im"]').click();
   await expect(page.locator('#viewseg')).toBeHidden(); await expect(page.locator('#m-xf')).toHaveCount(0);
+});
+
+test('all nine transformer terminals exist and the taps give their nameplate voltages', async ({ page }) => {
+  await open(page);
+  const r=await page.evaluate(()=>{
+    const v=window.VB,out={};
+    for(const [a,b] of [['T5','T6'],['T5','T9'],['T9','T6'],['T3','T7'],['T7','T8'],['T8','T4'],['T3','T4']]){
+      v.go('xf','xf_oc');v.wireRef(v.LABS.xf.exps.xf_oc.ref);v.addWire('DV',a);v.addWire('DC',b);v.S.breaker=true;
+      v.S.variac=v.S.variacT=120/208;v.simStep(0);out[a+b]=v.S.R.flkV/v.S.R.w.w1.V*120;
+    }
+    v.go('xf','xf_oc');v.addWire('T9','W2ip');
+    return {out,jacks:Object.keys(v.JK).filter(j=>/^T\d$/.test(j)).length,bad:[...v.S.bad.values()].map(b=>b.cat)};
+  });
+  expect(r.jacks).toBe(9);
+  for(const [k,V] of Object.entries({T5T6:120,T5T9:60,T9T6:60,T3T7:104,T7T8:76,T8T4:28,T3T4:208})) expect(Math.abs(r.out[k]-V)).toBeLessThan(1);
+  expect(r.bad).toEqual(['unused']); // a tap is not part of any Lab 1 test, and the student is told so
 });
 
 test('pointer wiring works in both Lab 1 views and leads survive the switch', async ({ page }) => {
