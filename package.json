@@ -1,0 +1,14 @@
+{
+  "name": "voltbench",
+  "version": "3.9.0",
+  "private": true,
+  "description": "Browser-based electrical machines wiring practice for education",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/package.test.mjs && playwright test",
+    "test:package": "node --test tests/package.test.mjs",
+    "test:browser": "playwright test"
+  },
+  "devDependencies": { "@playwright/test": "1.66.1" },
+  "engines": { "node": ">=22" }
+}
