@@ -1,20 +1,19 @@
-# VoltBench v5.0.0 — Lab 1 correction
+# VoltBench v5.1.0 — Lab 1 oscilloscope
 
-This release corrects the transformer model and Lab 1 recording/analysis workflow against the September 2026 course manual, retaining the v3.9 bench interface and the other three labs.
+Adds a live Scope tab to all four Lab 1 tests, including distorted no-load primary current from a nonlinear magnetization reconstruction and nearly sinusoidal reduced-voltage short-circuit current.
 
-- Correct representative OC/SC behavior while retaining the verified 120:120 V windings and 4–5 / 4–N supply choices.
-- Apply the lossless-inductor assumption and add a labelled virtual fine adjustment for rated RL current and approximately 0.707 lagging PF.
-- Validate rated OC/SC records and pair loaded/unloaded readings at an unchanged variac setting for regulation.
-- Display winding resistance, rated efficiency/regulation predictions, and core/copper-loss curves over 0–4.4 A.
-- Show procedures before wiring completion and explain remaining waveform limitations.
-- Retain existing regressions and add Lab 1 coverage: 63 checks across package, Chromium and Firefox runs.
+- Primary/secondary voltage/current probes; voltage rising-edge trigger; timebase and independent channel scales.
+- Freeze/run, clipping indication, RMS voltage/current, real power, current THD and crest factor.
+- Offline CSV and self-contained SVG waveform downloads.
+- Waveform RMS current and real power agree with the existing meter readings. The v5.0 Lab 1 corrections and the other laboratories are retained.
+- 71 regression checks across package checks, Chromium and Firefox.
 
 [Live demonstration](https://owaistoru.github.io/VoltBench/) · [Source](https://github.com/owaistoru/VoltBench) · [Tests](https://github.com/owaistoru/VoltBench/actions/workflows/test.yml).
 
-Download the source ZIP for the application, tests, documentation and licence. Alternatively, download the standalone HTML with `LICENSE.txt`. Open it in a browser or run `npm start` in the source directory. Optional Google Fonts have offline fallbacks.
+Open Lab 1, select Scope, finish the wiring, close the simulated breaker at zero and raise the variac slowly. Use primary probes at 120 V OC to observe distorted current, or SC at 4 A to compare the reduced-voltage waveform.
 
-MIT licence. Copyright (c) 2026 OwaisToru and Dr. Ilamparithi Thirumarai Chelvan.
+Download the source ZIP with tests/docs/licence, or the standalone HTML with `LICENSE.txt`. The complete app remains one HTML file; optional fonts have offline fallbacks.
 
-Private student reports, identities, measurements and the copyrighted manual are excluded. Public model parameters and test fixtures are synthetic examples. The linear RMS/phasor model does not reproduce distorted magnetizing current or real oscilloscope/probe measurements. See [Lab 1 notes](https://github.com/owaistoru/VoltBench/blob/v5.0.0/docs/LAB1_V5.md).
+MIT licence. Copyright (c) 2026 OwaisToru and Dr. Ilamparithi Thirumarai Chelvan. Private reports, student data and the copyrighted course manual are excluded.
 
-The v3.9.0 snapshot is preserved. Cite v5.0.0 for the corrected version; subsequent corrections will use new tags. No DOI is claimed.
+This is a synthetic steady-state reconstruction, not a calibrated time-domain transformer or a recording from physical equipment. Hysteresis, inrush, probe errors and harmonic feedback into the supply are not modeled. See [scope model notes](https://github.com/owaistoru/VoltBench/blob/v5.1.0/docs/OSCILLOSCOPE.md). Previous tags and assets are preserved; cite v5.1.0 for the scope feature.

@@ -1,8 +1,8 @@
 # Source provenance and version selection
 
-## Current v5.0.0 correction
+## Current v5 series
 
-The owner supplied `VoltBench Wiring Trainerv3.9 (2).html` as the correct starting file and authorized correcting Lab 1 and updating GitHub. Its bytes match the published v3.9.0 snapshot below. The file was retained unchanged in that historical tag; v5.0.0 intentionally changes the transformer model, Lab 1 workflow and analysis, and visible version identification. See [Lab 1 correction notes](LAB1_V5.md). No original Downloads file was edited.
+The owner supplied `VoltBench Wiring Trainerv3.9 (2).html` as the correct starting file and authorized correcting Lab 1 and updating GitHub. Its bytes match the published v3.9.0 snapshot below. The file was retained unchanged in that historical tag; v5.0.0 intentionally changes the transformer model, Lab 1 workflow and analysis, and visible version identification. See [Lab 1 correction notes](LAB1_V5.md). V5.1.0 subsequently adds the independently implemented nonlinear scope reconstruction and controls described in [the scope model notes](OSCILLOSCOPE.md). No original Downloads file was edited.
 
 The privately reviewed course manual and student reports are reference inputs, not repository assets. No report names, student identifiers, verbatim report passages, measurements, tables, figures, or PDF files are distributed. Model constants and automated fixtures are synthetic teaching examples.
 

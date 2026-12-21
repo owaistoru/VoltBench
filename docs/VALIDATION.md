@@ -1,6 +1,6 @@
 # Validation record
 
-## Current v5.0.0
+## Current v5.1.0
 
 The correction was reviewed against the September 2026 course manual's apparatus, procedures and rendered connection diagrams. See [Lab 1 correction notes](LAB1_V5.md). Private student reports were supporting references and are not distributed.
 
@@ -12,7 +12,7 @@ npx playwright install chromium firefox
 npm test
 ```
 
-**Local result: PASS — 3 package checks and 60 browser cases (63 total), no failures or skips.** The complete browser run took 56.4 seconds. Hosted results are available in [the test workflow](https://github.com/owaistoru/VoltBench/actions/workflows/test.yml); tags are created after a passing run on the release commit.
+**Local result: PASS — 3 package checks and 68 browser cases (71 total), no failures or skips.** The suite includes the v5.0 Lab 1 correction plus the v5.1 oscilloscope tests. Hosted results are available in [the test workflow](https://github.com/owaistoru/VoltBench/actions/workflows/test.yml); tags are created after a passing run on the release commit.
 
 ## Coverage
 
@@ -31,8 +31,10 @@ Six additional Lab 1 definitions run in each browser:
 
 Font requests are blocked during testing to exercise fallback fonts. Clipboard tests use a local sink. Model tests use the existing `window.VB` interface for reproducible states; UI interaction is tested separately.
 
+Four scope definitions also run in each browser: sampled RMS/current/power agreement; absence of DC/even harmonics and voltage-dependent odd harmonics; live OC/SC meter comparisons; freeze/probes/timebase/clipping/lab switching; and locally downloaded CSV/self-contained SVG with the network offline. The analytical checks integrate 4096 samples over a whole period and compare against independent target voltage, current and real power. Scope THD and crest factor are qualitative outputs of the documented reconstruction, not calibration claims.
+
 ## Interpretation and history
 
-The suite supports software behavior and selected physical plausibility, not real-equipment safety certification, nonlinear waveform fidelity, educational effectiveness or a complete accessibility audit. Safari/WebKit, mobile operation, keyboard wiring, every fault repair path and every trajectory remain outside comprehensive coverage.
+The suite supports software behavior and selected physical plausibility, not real-equipment safety certification, calibrated nonlinear waveform fidelity, educational effectiveness or a complete accessibility audit. Safari/WebKit, mobile operation, keyboard wiring, every fault repair path and every trajectory remain outside comprehensive coverage.
 
 The preserved v3.9.0 release contains the original simulator and its earlier 51-check suite. Those publication checks did not independently validate Lab 1 against the course manual. V5 adds that reference-specific review and expanded regression coverage.

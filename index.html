@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>VoltBench v5.0.0 Wiring Trainer</title>
+<title>VoltBench v5.1.0 Wiring Trainer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Narrow:wght@500;600;700&family=Share+Tech+Mono&display=swap">
@@ -273,7 +273,7 @@ kbd{font:400 12px var(--f-mono);border:1px solid #0d0f11;border-bottom-width:2px
   <header class="hdr">
     <div class="brand">
       <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="8" fill="#121518" stroke="#3a4147"/><circle cx="20" cy="20" r="12" fill="none" stroke="#ffb21e" stroke-width="2.4"/><circle cx="20" cy="20" r="4.5" fill="#ffb21e"/><path d="M6 20h4M30 20h4" stroke="#ffb21e" stroke-width="2.4" stroke-linecap="round"/></svg>
-      <div><h1>Volt<span>Bench</span></h1><p>Lab-Volt EMS trainer · ECE 370 · v5.0.0</p></div>
+      <div><h1>Volt<span>Bench</span></h1><p>Lab-Volt EMS trainer · ECE 370 · v5.1.0</p></div>
     </div>
     <nav class="labs" id="labtabs" aria-label="Lab"></nav>
     <div class="hstats">
@@ -316,10 +316,12 @@ kbd{font:400 12px var(--f-mono);border:1px solid #0d0f11;border-bottom-width:2px
         <button role="tab" aria-selected="true" data-t="task">Task</button>
         <button role="tab" aria-selected="false" data-t="data">Data</button>
         <button role="tab" aria-selected="false" data-t="rep">Report</button>
+        <button role="tab" aria-selected="false" data-t="scope" id="scope-tab" hidden>Scope</button>
       </div>
       <div class="panel" id="p-task"></div>
       <div class="panel" id="p-data" hidden></div>
       <div class="panel" id="p-rep" hidden></div>
+      <div class="panel" id="p-scope" hidden></div>
     </aside>
   </main>
   <footer class="status" aria-label="Status">
@@ -960,6 +962,10 @@ function evaluate(ctx,st,mag){
   ['A','B','C'].forEach(ph=>{let best={v:0,r:0};ELS.filter(e=>e.meter==='am'+ph).forEach(e=>{const c=both(e.id);const v=Math.hypot(cabs(c.a),c.d);if(v>best.v+1e-6)best={v,r:e.range};});R.am['am'+ph]=best;});
   ['W1','W2'].forEach(w=>{const cc=both(w+'cc');const Va=vd(ac,w+'vp',w+'vm'),Vd=vd(dc,w+'vp',w+'vm').re;
     R.w[w.toLowerCase()]={V:Math.hypot(cabs(Va),Vd),I:Math.hypot(cabs(cc.a),cc.d),P:cmul(Va,cconj(cc.a)).re+Vd*cc.d};});
+  if(mods.has('xf')){
+    const winding=bcur(ac,'xfm'),core=csub(vd(ac,'T1','T2'),cmul(cx(XFP.R1,XFP.X1),winding?(winding[0]||CZ):CZ));
+    R.scope={};for(const [key,w] of [['primary','W1'],['secondary','W2']])R.scope[key]={v:vd(ac,w+'vp',w+'vm'),i:both(w+'cc').a,coreV:cabs(core),Xm:XFP.Xm,nonlinear:key==='primary'};
+  }
   R.flkV=cabs(vd(ac,'DV','DC'));R.flkD=vd(dc,'DV','DC').re;{const c=both('flkA');R.flkA=c.d;R.flkAac=cabs(c.a);}
   if(mods.has('agil')){const c=both('agA');R.agA=Math.hypot(cabs(c.a),c.d);}
   if(mods.has('acv'))R.av=[0,1,2].map(i=>{const a=cabs(vd(ac,'V'+i+'a','V'+i+'c')),b=cabs(vd(ac,'V'+i+'b','V'+i+'c'));return b>a+1e-6?{v:b,r:250}:{v:a,r:a>0?100:0};});
@@ -1025,6 +1031,77 @@ const fx=(v,d=1)=>(Math.abs(v)<1e-9?0:+v).toFixed(d);
 const vLL=R=>{const v=[R.w.w1.V,R.w.w2.V].filter(x=>x>1);return v.length?v.reduce((a,b)=>a+b)/v.length:R.ps*Math.sqrt(3);};
 const rpmOf=()=>S.omega*30/Math.PI;
 const allOff=b=>b.every(x=>!x);
+// Steady-state waveform reconstruction. Flux = integral of sinusoidal core voltage.
+// A positive linear + seventh-power magnetization law supplies odd harmonics.
+// The reactive waveform is RMS-normalized so traces preserve the network meters' I and P.
+const SCOPE={probe:'primary',msDiv:5,vDiv:0,iDiv:0,frozen:false,data:null};
+function xfScopeModel(input){
+  const v=input?.v||CZ,i=input?.i||CZ,V=cabs(v),I=cabs(i),P=cmul(v,cconj(i)).re;
+  if(V<1e-9||I<1e-12)return {V,I,P:0,active:0,reactive:I,c:[1,0,0,0],thd:0,crest:I?Math.SQRT2:0};
+  const rot=cdiv(i,csc(v,1/V)),active=rot.re,reactive=-rot.im;
+  const r=Math.min(2,Math.max(0,(input.coreV||0)/120)),a=0.2,b=0.8*r**6;
+  const poly=[a+35*b/64,-21*b/64,7*b/64,-b/64],norm=Math.hypot(...poly);
+  // The nonlinear branch is only the magnetizing share, not all load/leakage current.
+  const mix=input.nonlinear&&reactive>1e-10?Math.min(1,(input.coreV/(input.Xm||1100))/reactive):0;
+  const c=poly.map((x,k)=>k===0?1-mix+mix*x/norm:mix*x/norm),cn=Math.hypot(...c);
+  for(let k=0;k<c.length;k++)c[k]/=cn;
+  const fundamental=Math.hypot(active,reactive*c[0]),harmonics=Math.abs(reactive)*Math.hypot(...c.slice(1));
+  const model={V,I,P,active,reactive,c,thd:fundamental>1e-12?100*harmonics/fundamental:0,crest:0};
+  let peak=0;for(let n=0;n<1024;n++)peak=Math.max(peak,Math.abs(xfScopeAt(model,n/(1024*60)).i));
+  model.crest=peak/I;return model;
+}
+function xfScopeAt(m,t){
+  const phase=2*Math.PI*60*t-Math.PI/2;
+  const shape=m.c.reduce((sum,c,k)=>sum+c*Math.sin((2*k+1)*phase),0);
+  return {t:t*1000,v:Math.SQRT2*m.V*Math.cos(phase),i:Math.SQRT2*(m.active*Math.cos(phase)+m.reactive*shape)};
+}
+function xfScopeSamples(m,msDiv=5,count=1000){
+  return Array.from({length:count},(_,n)=>xfScopeAt(m,n*10*msDiv/1000/(count-1)));
+}
+function scopeStep(value){
+  if(value<=1e-12)return 1;const p=10**Math.floor(Math.log10(value));
+  return [1,2,5,10].find(n=>n*p>=value)*p;
+}
+function xfScopeSVG(m,msDiv,vDiv,iDiv){
+  const pts=xfScopeSamples(m,msDiv),vp=Math.SQRT2*m.V,ip=m.I*m.crest;
+  const vs=vDiv||scopeStep(vp/3.3),is=iDiv||scopeStep(ip/3.3),left=60,top=40,w=640,h=256,mid=top+h/2;
+  let svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" role="img" aria-label="Lab 1 oscilloscope voltage and current"><rect width="760" height="390" rx="8" fill="#0d151c"/><text x="60" y="22" fill="#eef3f7" font-family="sans-serif" font-size="24">60 Hz · ${msDiv} ms/div · ${vs} V/div · ${is} A/div</text><defs><clipPath id="scope-clip"><rect x="60" y="40" width="640" height="256"/></clipPath></defs>`;
+  for(let k=0;k<=10;k++)svg+=`<path d="M${left+k*w/10} ${top}v${h}" stroke="#2b3c49"/><text x="${left+k*w/10}" y="318" text-anchor="middle" fill="#b3c4cf" font-family="sans-serif" font-size="20">${+(k*msDiv).toFixed(2)}</text>`;
+  for(let k=0;k<=8;k++)svg+=`<path d="M${left} ${top+k*h/8}h${w}" stroke="${k===4?'#78909c':'#2b3c49'}"/>`;
+  for(const [key,div,color] of [['v',vs,'#ffca4b'],['i',is,'#5cdef4']]){
+    const d=pts.map((p,n)=>`${n?'L':'M'}${(left+n*w/(pts.length-1)).toFixed(2)} ${(mid-p[key]/div*h/8).toFixed(2)}`).join('');
+    svg+=`<path d="${d}" stroke="${color}" fill="none" stroke-width="2.5" clip-path="url(#scope-clip)"/>`;
+  }
+  svg+=`<text x="380" y="340" fill="#b3c4cf" text-anchor="middle" font-family="sans-serif" font-size="20">time (ms) · ${m.V>1e-9?'trigger: voltage rising through zero':'free run (no voltage trigger)'}</text><text x="60" y="365" fill="#ffca4b" font-family="sans-serif" font-size="22">CH1: voltage (${vs} V/div)</text><text x="390" y="365" fill="#5cdef4" font-family="sans-serif" font-size="22">CH2: current (${is} A/div)</text></svg>`;
+  return svg;
+}
+function drawScope(){
+  const host=document.getElementById('scope-trace');if(!host||S.lab!=='xf')return;
+  if(!SCOPE.frozen)SCOPE.data=xfScopeModel(S.breaker?S.R?.scope?.[SCOPE.probe]:null);
+  const m=SCOPE.data||xfScopeModel(null);
+  host.innerHTML=xfScopeSVG(m,SCOPE.msDiv,SCOPE.vDiv,SCOPE.iDiv);
+  setT('scope-status',SCOPE.frozen?'FROZEN':S.breaker?'RUN · steady state':'POWER OFF');
+  setT('scope-values',`V RMS ${fx(m.V,2)} V · I RMS ${fx(m.I,4)} A · P ${fx(m.P,2)} W · current THD ${fx(m.thd,1)}% · crest factor ${fx(m.crest,2)}`);
+  const clipped=(SCOPE.vDiv&&Math.SQRT2*m.V>4*SCOPE.vDiv)||(SCOPE.iDiv&&m.I*m.crest>4*SCOPE.iDiv);
+  setT('scope-clipped',clipped?'Trace clipped — increase V/div or A/div, or choose Auto.':'');
+}
+function scopeDownload(kind){
+  const m=SCOPE.data||xfScopeModel(null),csv=kind==='csv';
+  const text=csv?'t_ms,voltage_V,current_A\n'+xfScopeSamples(m,SCOPE.msDiv).map(p=>[p.t,p.v,p.i].map(x=>x.toFixed(8)).join(',')).join('\n'):'<?xml version="1.0" encoding="UTF-8"?>'+xfScopeSVG(m,SCOPE.msDiv,SCOPE.vDiv,SCOPE.iDiv);
+  const url=URL.createObjectURL(new Blob([text],{type:csv?'text/csv;charset=utf-8':'image/svg+xml;charset=utf-8'})),a=document.createElement('a');
+  a.href=url;a.download=`VoltBench-5.1.0-${S.exp}-${SCOPE.probe}.${kind}`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function renderScope(){
+  const option=(v,label)=>`<option value="${v}">${label}</option>`;
+  $('#p-scope').innerHTML=`<div class="card"><div class="eyb">Lab 1 oscilloscope · <span id="scope-status"></span></div><label class="chk">Probe location <select id="scope-probe" aria-label="Scope probe location"><option value="primary">Primary · W1 voltage/current inputs</option><option value="secondary">Secondary · W2 voltage/current inputs</option></select></label><label class="chk">Timebase <select id="scope-time" aria-label="Scope timebase">${[0.5,1,2,5,10].map(v=>option(v,v+' ms/div')).join('')}</select></label><div class="ctl"><label>CH1 <select id="scope-vdiv" aria-label="Scope volts per division">${[0,5,10,20,50,100].map(v=>option(v,v?v+' V/div':'Auto V/div')).join('')}</select></label><label>CH2 <select id="scope-idiv" aria-label="Scope amps per division">${[0,0.01,0.02,0.05,0.1,0.5,1,2].map(v=>option(v,v?v+' A/div':'Auto A/div')).join('')}</select></label></div><div class="btns"><button class="btn primary" id="scope-freeze">${SCOPE.frozen?'Run':'Freeze'}</button><button class="btn" id="scope-csv">Download CSV</button><button class="btn" id="scope-svg">Download SVG</button></div></div><div class="card"><div id="scope-trace"></div><p class="help" id="scope-values" aria-live="off"></p><p class="help" id="scope-clipped" role="status"></p></div><div class="card"><div class="eyb">How to use the scope</div><p class="help">Complete the circuit with power off, then raise the variac slowly. Observe peaked primary current near rated OC voltage and the nearly sinusoidal reduced-voltage SC current. Switch probe location to compare the secondary. Freeze captures the displayed operating point; the bench continues to run.</p><p class="help">Synthetic steady-state reconstruction from live AC readings and a nonlinear magnetization curve. Trace RMS and real power match the AC meters. THD and crest factor describe one complete period. This view does not simulate inrush, hysteresis, probe errors, or harmonic feedback into the supply.</p></div>`;
+  for(const [id,key] of [['scope-probe','probe'],['scope-time','msDiv'],['scope-vdiv','vDiv'],['scope-idiv','iDiv']]){
+    const e=document.getElementById(id);e.value=SCOPE[key];e.onchange=()=>{SCOPE[key]=key==='probe'?e.value:Number(e.value);drawScope();};
+  }
+  $('#scope-probe').disabled=SCOPE.frozen;
+  $('#scope-freeze').onclick=()=>{SCOPE.frozen=!SCOPE.frozen;renderScope();};
+  $('#scope-csv').onclick=()=>scopeDownload('csv');$('#scope-svg').onclick=()=>scopeDownload('svg');drawScope();
+}
+
 // Lab 1: rated measurements and approximate circuit predictions (primary referred).
 function xfEquivalent(records,ohms=[]){
   const valid=r=>['V1','I1','P1','V2','I2'].every(k=>Number.isFinite(r[k]))&&r.V1>0&&r.I1>0&&r.P1>0&&r.P1<r.V1*r.I1;
@@ -1065,7 +1142,7 @@ function xfAnalysis(e){
   if(e.p){const p=e.p,points=[1,Math.SQRT1_2].map(pf=>({pf,...xfPredict(p,4,pf)}));
     h+=`<div class="card"><div class="eyb">Approximate circuit predictions · 120 V, 4 A</div><table class="dt"><tr><th>PF</th><th>η %</th><th>Reg. %</th></tr>${points.map(r=>`<tr><td>${r.pf===1?'1.000':'0.707 lag'}</td><td>${fx(100*r.eff,2)}</td><td>${fx(r.reg,2)}</td></tr>`).join('')}</table><p class="help">Core loss uses the rated OC estimate 120²/R_c. Copper loss is I₂² R_eq (1:1). Phasor regulation assumes constant primary terminal voltage; the measured fixed-variac value may differ. Maximum efficiency occurs near I₂ = ${fx(Math.sqrt((120**2/p.Rc)/p.Req),2)} A where core and copper losses are equal.</p></div>`;
   }
-  h+=`<div class="card"><div class="eyb">Waveforms and model limits</div><p class="help">This is a linear RMS/phasor transformer model. It does not reproduce the distorted magnetizing-current waveform or oscilloscope probe measurements required in the physical lab. Use the real oscilloscope for that part; simulated readings are not measured student data.</p></div>`;
+  h+=`<div class="card"><div class="eyb">Oscilloscope waveforms</div><p class="help">Open the Scope tab for live voltage and current traces, including saturation-shaped no-load current, timebase/scale controls and CSV/SVG export. The network uses phasors; the scope adds a nonlinear steady-state reconstruction. Physical probe measurements and switching transients remain outside this model.</p></div>`;
   return h;
 }
 const UI={
@@ -1420,6 +1497,7 @@ function updateVisuals(dt){
   setT('lcd-agil',S.breaker?fx(R.agA,3)+' A~':'----');setT('lcs-agil','ACI · 10 A jack');
   const ui=UI[S.lab];
   ui.tiles.forEach((t,i)=>{const e=document.getElementById('ro'+i);if(e)e.innerHTML=t[1](R);});
+  if(S.lab==='xf'&&!$('#p-scope').hidden)drawScope();
   snd.hum(S.breaker?Math.min(1,(R.lines[0]+R.lines[1]+R.lines[2]+Math.abs(R.dc.D.a))/30):0,Math.abs(rpmOf()));
 }
 function ohmReading(){
@@ -1612,16 +1690,20 @@ function updateStats(){setT('st-mis',S.mistakes.length);setT('st-inc',S.incident
    ========================================================= */
 function nextRef(){const C=components(goodWires());return EX().ref.find((r,i)=>C.root(r[0])!==C.root(r[1])&&r[2]!=='optional'&&!S.skipped.has(i))||null;}
 function resetBench(keepWires){
+  SCOPE.frozen=false;SCOPE.data=null;S.R=null;
   S.breaker=false;S.variac=S.variacT=0;S.xfScale=1;S.rh=1;S.field=0;S.field2=0;S.omega=0;S.dcIf=0;S.sgIf=0;S.heat={};S.ovt={};
   S.sw={A:[0,0,0,0,0],B:[0,0,0,0,0],C:[0,0,0,0,0],L:[0,0,0,0,0]};S.clamp=!!EX().clamp;
   if(!keepWires){S.wires=[];S.bad=new Map();}
   Object.assign(S,{t0:null,tEnd:null,mistakes:[],hints:0,incidents:[],placed:0,complete:false,log:[],submitted:null,fault:null,hintPair:null,skipped:new Set(),flags:{},streak:0});
   once.clear();ctxKey='';undoStack.length=0;syncControls();dimModules();afterChange();
+  if(S.lab==='xf'&&!$('#p-scope').hidden)renderScope();
 }
 function setLab(lab,exp){
   S.lab=lab;S.exp=exp||Object.keys(LABS[lab].exps)[0];S.mag={dc:newMag(),sg:newMag()};S.records=[];S.ohms=[];S.revealed=false;
   $('#lab').value=lab;$('#exp').innerHTML=Object.entries(LABS[lab].exps).map(([k,e])=>`<option value="${k}">${cap(e.title)}</option>`).join('');$('#exp').value=S.exp;
+  $('#scope-tab').hidden=lab!=='xf';if(lab!=='xf'&&!$('#p-scope').hidden)document.querySelector('[data-t=task]').click();
   renderBench();renderDeck();vb=[0,0,1250,1180];setVB();
+  if(!$('#p-scope').hidden)renderScope();
 }
 function setMode(m){
   S.mode=m;document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
@@ -1656,6 +1738,7 @@ function renderTask(){
     else h+=S.submitted?resultCard():`<div class="card"><p>Wire the bench from the schematic. Nothing is flagged until you submit. Switching on with a dangerous fault costs you dearly.</p><div class="btns"><button class="btn primary" id="submit">Submit wiring</button><button class="btn" id="undo">Undo</button><button class="btn" id="clear">Clear bench</button></div></div>`;
   }
   if(S.mode==='fault')h+=faultCard();
+  if(S.lab==='xf')h+=`<div class="card"><div class="eyb">Oscilloscope · 60 Hz</div><p class="help">View live voltage/current and distorted no-load current.</p><button class="btn" id="open-scope">Open oscilloscope</button></div>`;
   if(S.lab==='xf'&&!S.complete)h+=`<details class="card"><summary>Lab 1 ratings and procedure · 2026</summary><p class="help">480 VA · 120:120 V · 60 Hz · rated current 4 A. Windings 1–2 and 5–6; 3–4 unused. The reference schematic below follows the course supply choices.</p><ol class="help">${POWER[S.exp].map(t=>`<li>${t}</li>`).join('')}</ol></details>`;
   h+=`<details class="card" ${S.schemOpen===false?'':'open'} id="schemd"><summary>Schematic · ${ex.title}</summary><div class="schem" style="margin-top:6px">${ui.schem(ex)}</div></details>`;
   h+=`<div class="card"><div class="eyb">Lab log</div><ul class="log" id="log"></ul></div>`;
@@ -1663,6 +1746,7 @@ function renderTask(){
   $('#p-task').innerHTML=h;renderLog();
   const sd=document.getElementById('schemd');if(sd)sd.ontoggle=()=>{S.schemOpen=sd.open;};
   const on=(id,f)=>{const b=document.getElementById(id);if(b)b.onclick=f;};
+  on('open-scope',()=>$('#scope-tab').click());
   on('undo',undo);on('clear',()=>{if(liveBlock())return;S.wires=[];S.bad=new Map();ctxKey='';afterChange();});
   on('show',()=>{const nx=nextRef();if(!nx)return;const a=JK[nx[0]],b=JK[nx[1]];const x0=Math.min(a.x,b.x)-160,y0=Math.min(a.y,b.y)-140,w=Math.max(Math.abs(a.x-b.x)+320,500);vb=[x0,y0,w,w*1180/1250];setVB();});
   on('hint',giveHint);on('submit',submit);
@@ -1807,7 +1891,7 @@ function renderRep(){
   const b=document.getElementById('cprep');if(b)b.onclick=()=>copy(reportText(),'Report copied');
 }
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
-  ['task','data','rep'].forEach(t=>$('#p-'+t).hidden=t!==b.dataset.t);if(b.dataset.t==='data')renderData();if(b.dataset.t==='rep')renderRep();});
+  ['task','data','rep','scope'].forEach(t=>$('#p-'+t).hidden=t!==b.dataset.t);if(b.dataset.t==='data')renderData();if(b.dataset.t==='rep')renderRep();if(b.dataset.t==='scope')renderScope();});
 
 /* =========================================================
    20. Toasts, modal, sound
@@ -1858,7 +1942,7 @@ function frame(t){
 }
 setLab('im','run');setMode('guided');renderRep();updateStats();
 requestAnimationFrame(frame);
-window.VB={version:'5.0.0',xfEquivalent,xfPredict,xfSweep,xfRegulation,S,LABS,UI,addWire,removeWire,check,progress,explain,goodWires,simStep,setLab,setMode,toggleBreaker,record,ohmReading,hazard,MP,SGP,DCM,XFP,
+window.VB={version:'5.1.0',xfScopeModel,xfScopeAt,xfScopeSamples,xfEquivalent,xfPredict,xfSweep,xfRegulation,S,LABS,UI,addWire,removeWire,check,progress,explain,goodWires,simStep,setLab,setMode,toggleBreaker,record,ohmReading,hazard,MP,SGP,DCM,XFP,
   wireRef(list){list.forEach(r=>addWire(r[0],r[1]));},go(lab,exp,mode){setLab(lab,exp);setMode(mode||'practice');}};
 })();
 </script>

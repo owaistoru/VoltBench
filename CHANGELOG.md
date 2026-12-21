@@ -1,5 +1,13 @@
 # Changelog
 
+## 5.1.0 — Lab 1 oscilloscope (2026-12-21)
+
+- Add a Lab 1 Scope tab and a direct button from Task, with primary/secondary AC voltage/current probes.
+- Reconstruct saturation-shaped no-load current from a positive linear-plus-seventh-power flux characteristic. Harmonics decrease at reduced voltage and under short-circuit/load conditions.
+- Normalize reactive waveforms so displayed RMS current and real power agree with the existing meters; keep the steady-state network model and other labs unchanged.
+- Add timebase, channel scales, voltage triggering, freeze/run, clipping indications, THD and crest factor, plus offline CSV/SVG downloads.
+- Add waveform and UI regression tests and document the model assumptions. Preserve previous releases.
+
 ## 5.0.0 — Lab 1 correction (2026-12-21)
 
 - Check the 2026 course-manual connection diagrams: keep the 120:120 V windings and the existing line-to-line / line-to-neutral supply choices.

@@ -15,6 +15,7 @@ The application is a single HTML file containing its JavaScript, styles, SVG ben
 - AC phasor and DC circuit solutions, machine dynamics, and variable bench parameters.
 - Operating-point recording, plots, equivalent-circuit calculations, CSV copying, and session reports.
 - Lab 1 v5 corrections: representative transformer parameters, rated-point validation, fine R–L load adjustment, paired unloading/regulation, and efficiency/loss predictions.
+- Lab 1 oscilloscope: live voltage/current traces, distorted no-load current, primary/secondary probes, timebase/scales, freeze, THD/crest factor and CSV/SVG downloads.
 - Optional sound, local achievements, and experience points.
 
 ## Run VoltBench
@@ -39,7 +40,7 @@ For your own HTTPS hosting, publish `index.html` to a static host or an institut
 2. Begin in **Guided** mode and follow the highlighted connection. Tap two jacks, or drag between them, to add a lead. Select a lead to remove it.
 3. Finish wiring with the breaker off. Read the task's power-up procedure before energizing the simulated bench.
 4. Adjust the controls gradually and inspect the instrument readings. Use **Record** to save operating points during the session.
-5. Open **Data** for readings and plots, or **Report** to copy a session summary. Progress to the other modes when ready.
+5. In Lab 1, open **Scope** for voltage/current waveforms. Open **Data** for readings and plots, or **Report** to copy a session summary. Progress to the other modes when ready.
 
 Copy important readings and reports before reloading or changing laboratories. Session wiring and measurements are held in memory. Achievements, experience, best scores, lab-completion markers, and the sound preference are stored locally under `vb-` keys in browser storage.
 
@@ -61,7 +62,7 @@ npm test
 
 On Linux CI, install browser system dependencies with `npx playwright install --with-deps chromium firefox`.
 
-The suite covers all twelve reference configurations on virtual benches 1, 12, and 24 in Chromium and Firefox; UI mode changes; pointer wiring; power-up and live-rewiring checks; short-circuit protection; transformer response and real-power balance; induction-motor acceleration; DC-generator excitation; resistance readings; data export; and offline operation. Lab 1 tests additionally check all 24 virtual transformers at rated OC/SC points, independent phasor/loss formula fixtures, manual supply choices, fine load adjustment, and paired unloading. Package checks verify version consistency and parse both embedded scripts. See [validation](docs/VALIDATION.md) for scope and results.
+The suite covers all twelve reference configurations on virtual benches 1, 12, and 24 in Chromium and Firefox; UI mode changes; pointer wiring; power-up and live-rewiring checks; short-circuit protection; transformer response and real-power balance; induction-motor acceleration; DC-generator excitation; resistance readings; data export; and offline operation. Lab 1 tests additionally check all 24 virtual transformers at rated OC/SC points, independent phasor/loss formula fixtures, manual supply choices, fine load adjustment, and paired unloading. Scope tests verify waveform RMS/power, odd harmonics, voltage-dependent distortion, live meter agreement, controls and offline exports. Package checks verify version consistency and parse both embedded scripts. See [validation](docs/VALIDATION.md) for scope and results.
 
 ## Project structure
 
@@ -76,15 +77,15 @@ The suite covers all twelve reference configurations on virtual benches 1, 12, a
 
 ## Version and reproducibility
 
-The current version is **v5.0.0**, correcting Lab 1 against the September 2026 course manual. It retains the v3.9 bench interface and the other three laboratories. See [Lab 1 changes and validation](docs/LAB1_V5.md) for the verified supply/winding choices, revised model, measurement workflow, and remaining limits.
+The current version is **v5.1.0**, adding a [Lab 1 oscilloscope](docs/OSCILLOSCOPE.md) to the v5.0.0 correction against the September 2026 course manual. It retains the v3.9 bench interface and the other three laboratories. See [Lab 1 changes and validation](docs/LAB1_V5.md) for the verified supply/winding choices, revised model, measurement workflow, and remaining limits.
 
-For a current manuscript, cite the [v5.0.0 release](https://github.com/owaistoru/VoltBench/releases/tag/v5.0.0). The original [v3.9.0 conference snapshot](https://github.com/owaistoru/VoltBench/releases/tag/v3.9.0) remains available for historical reproducibility and contains the earlier Lab 1 model. Do not treat its earlier software checks as validation against the course manual. Do not move or replace either tag; publish subsequent corrections as a new version.
+For a current manuscript, cite the [v5.1.0 release](https://github.com/owaistoru/VoltBench/releases/tag/v5.1.0). The original [v3.9.0 conference snapshot](https://github.com/owaistoru/VoltBench/releases/tag/v3.9.0) remains available for historical reproducibility and contains the earlier Lab 1 model. Do not treat its earlier software checks as validation against the course manual. Do not move or replace either tag; publish subsequent corrections as a new version.
 
 Download the release source ZIP for the application, embedded assets, tests, documentation, and licence, or obtain the standalone HTML together with `LICENSE.txt`. The demonstration follows `main`; versioned release downloads preserve the exact cited software.
 
 ## Privacy and third-party material
 
-The application has no built-in student accounts, roster, analytics, remote storage, or submission service. CSV and report buttons copy text locally. Optional requests to Google Fonts disclose ordinary request metadata to that service; locally hosted copies can block those requests and use fallback fonts. Any static host may also retain normal access logs.
+The application has no built-in student accounts, roster, analytics, remote storage, or submission service. Data CSV and report buttons copy text locally; the Scope tab downloads locally generated CSV/SVG files. Optional requests to Google Fonts disclose ordinary request metadata to that service; locally hosted copies can block those requests and use fallback fonts. Any static host may also retain normal access logs.
 
 Equipment names and model numbers identify the laboratory context. Lab-Volt/Festo, Fluke, Agilent, and GW Instek names belong to their respective owners; no affiliation or endorsement is claimed. The source identifies its reference schematics as redrawn from laboratory manuals. Publication relies on the maintainer's clearance of those schematics, instructions, and artwork. No laboratory manual, manuscript, student dataset, or equipment photograph is included. See [third-party notices](docs/THIRD_PARTY_NOTICES.md).
 

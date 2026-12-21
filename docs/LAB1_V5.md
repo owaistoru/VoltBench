@@ -50,8 +50,8 @@ Approximate transformer regulation assumes constant primary terminal voltage. Th
 
 ## Limits and preservation
 
-The linear RMS/phasor model does not reproduce saturation harmonics, distorted no-load current, physical oscilloscope probes or temperature-dependent winding resistance. The app now states the waveform limitation explicitly. The real oscilloscope task remains part of the physical lab.
+V5.1.0 adds a nonlinear steady-state waveform reconstruction in the [Scope tab](OSCILLOSCOPE.md), including saturation-shaped no-load current. The underlying network remains RMS/phasor based. Inrush, hysteresis, harmonic feedback into the supply, physical probe errors and temperature-dependent winding resistance remain outside the model; real oscilloscope measurements remain part of the physical lab.
 
 New tests cover every virtual transformer identity, manual connection choices and incorrect alternatives, independent synthetic analytical fixtures, RL adjustment, and the complete recording/regulation workflow. Existing machine and UI tests remain. See [validation](VALIDATION.md).
 
-The v3.9.0 tag is preserved as a historical snapshot. Cite v5.0.0 for this corrected model.
+The v3.9.0 tag is preserved as a historical snapshot. V5.0.0 preserves the initial Lab 1 correction; cite v5.1.0 when describing the oscilloscope addition.

@@ -31,7 +31,7 @@ test('manual supply choices, 120:120 V windings and current-coil short are enfor
 
 test('OC and SC teaching-model ranges hold for every virtual transformer', async ({ page }) => {
   await open(page);
-  expect(await page.evaluate(()=>window.VB.version)).toBe('5.0.0');
+  expect(await page.evaluate(()=>window.VB.version)).toBe('5.1.0');
   const identities=[];
   for (const bench of Array.from({length:24},(_,i)=>i+1)) {
     await page.evaluate(n => { window.name=String(n); },bench);
@@ -127,7 +127,7 @@ test('UI preserves OC/SC measurements, pairs unloading and renders predictions/l
   await page.locator('[data-py="loss"]').click();
   await expect(page.locator('#p-data svg[aria-label="Core and copper losses"]')).toHaveCount(1);
   await expect(page.locator('#p-data')).toContainText('Core loss (rated OC)');
-  await expect(page.locator('#p-data')).toContainText('does not reproduce the distorted');
+  await expect(page.locator('#p-data')).toContainText('Scope tab');
 });
 
 test('regulation refuses re-adjusted supply and non-rated pairs', async ({ page }) => {
