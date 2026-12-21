@@ -1,6 +1,10 @@
 # Validation record
 
-## Current v5.1.0
+## Current v5.2.0
+
+The v5.2.0 layout change was tested on Linux with Node.js 22 and Chromium: 3 package checks and 37 browser cases passed. Firefox runs in the hosted workflow. New cases check the equipment shown in each Lab 1 view, the transformer's position outside the rack, pointer wiring in both views, leads surviving a view change, meter displays against solver readings, and the 60/120 ohm R-L point. The fine-adjustment case was removed with that control.
+
+## v5.1.0
 
 The correction was reviewed against the September 2026 course manual's apparatus, procedures and rendered connection diagrams. See [Lab 1 correction notes](LAB1_V5.md). Private student reports were supporting references and are not distributed.
 

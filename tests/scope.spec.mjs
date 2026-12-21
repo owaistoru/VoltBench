@@ -78,7 +78,7 @@ test('CSV and self-contained SVG waveform downloads work offline',async({page,co
   await page.locator('#scope-freeze').click();await context.setOffline(true);
   for(const kind of ['csv','svg']){
     const waiting=page.waitForEvent('download');await page.locator('#scope-'+kind).click();const download=await waiting;
-    expect(download.suggestedFilename()).toContain('5.1.0-xf_oc-primary.'+kind);
+    expect(download.suggestedFilename()).toContain('5.2.0-xf_oc-primary.'+kind);
     const text=await readFile(await download.path(),'utf8');
     if(kind==='csv'){
       const rows=text.trim().split('\n');expect(rows[0]).toBe('t_ms,voltage_V,current_A');expect(rows).toHaveLength(1001);

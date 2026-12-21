@@ -1,4 +1,15 @@
-# VoltBench v5.1.0 — Lab 1 oscilloscope
+# VoltBench v5.2.0 — Lab 1 bench matches the laboratory
+
+The Lab 1 screen now looks like the bench students stand in front of.
+
+- The transformer is a separate unit on the bench top, not a rack panel.
+- Lab 1 opens with only the equipment it uses. "Full rack" shows where those parts sit.
+- Both power meters show V, I, P and PF and are named primary and secondary.
+- Controls that do not exist on the bench are gone, and the steps are shorter.
+
+The electrical model, wiring rules, oscilloscope and Labs 2-4 are unchanged.
+
+## Previous release: v5.1.0 — Lab 1 oscilloscope
 
 Adds a live Scope tab to all four Lab 1 tests, including distorted no-load primary current from a nonlinear magnetization reconstruction and nearly sinusoidal reduced-voltage short-circuit current.
 

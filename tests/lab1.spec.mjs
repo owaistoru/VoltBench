@@ -31,7 +31,7 @@ test('manual supply choices, 120:120 V windings and current-coil short are enfor
 
 test('OC and SC teaching-model ranges hold for every virtual transformer', async ({ page }) => {
   await open(page);
-  expect(await page.evaluate(()=>window.VB.version)).toBe('5.1.0');
+  expect(await page.evaluate(()=>window.VB.version)).toBe('5.2.0');
   const identities=[];
   for (const bench of Array.from({length:24},(_,i)=>i+1)) {
     await page.evaluate(n => { window.name=String(n); },bench);
@@ -82,19 +82,64 @@ test('equivalent circuit and independent phasor/loss predictions reject invalid 
   expect(r.bad.length).toBeGreaterThan(0); expect(r.low.length).toBeGreaterThan(0);
 });
 
-test('fine trim reaches rated RL current at 0.707 lagging without affecting other labs', async ({ page }) => {
+test('bank switches 60 and 120 ohm on R and L give 0.707 lagging near rated current', async ({ page }) => {
   await open(page);
-  await page.evaluate(()=>{window.VB.go('xf','xf_rl');window.VB.wireRef(window.VB.LABS.xf.exps.xf_rl.ref);});
-  await page.locator('#xtrim').fill('94.3'); await page.locator('#xtrim').press('Tab');
   const r=await page.evaluate(()=>{
-    const v=window.VB;v.toggleBreaker();v.S.sw.A=[0,1,1,0,0];v.S.sw.L=[0,1,1,0,0];
+    const v=window.VB;v.go('xf','xf_rl');v.wireRef(v.LABS.xf.exps.xf_rl.ref);v.toggleBreaker();v.S.sw.A=[0,1,1,0,0];v.S.sw.L=[0,1,1,0,0];
     let lo=0.5,hi=0.8;
     for(let i=0;i<30;i++){v.S.variac=v.S.variacT=(lo+hi)/2;v.simStep(0);if(v.S.R.w.w2.V<120)lo=v.S.variac;else hi=v.S.variac;}
     return {I:v.S.R.w.w2.I,pf:v.S.R.w.w2.P/(v.S.R.w.w2.V*v.S.R.w.w2.I),on:v.S.breaker};
   });
-  expect(r.on).toBe(true); expect(r.I).toBeCloseTo(4,2); expect(r.pf).toBeCloseTo(Math.SQRT1_2,3);
-  await page.evaluate(()=>window.VB.go('im','run'));
-  await expect(page.locator('#xtrim')).toHaveCount(0);
+  expect(r.on).toBe(true); expect(r.I).toBeCloseTo(3*Math.SQRT2,2); expect(r.pf).toBeCloseTo(Math.SQRT1_2,3);
+  await expect(page.locator('#xtrim')).toHaveCount(0); // no such control exists on the bench
+});
+
+test('Lab 1 shows only its own equipment, with the transformer outside the rack', async ({ page }) => {
+  await open(page);
+  await page.locator('#labtabs [data-v="xf"]').click();
+  await expect(page.locator('#bench .mod')).toHaveCount(7);
+  for (const id of ['w1','w2','fluke','ind','vrA','ps','xf']) await expect(page.locator('#m-'+id)).toBeVisible();
+  const box=async id=>page.locator(`#m-${id} > rect`).first().boundingBox();
+  for (const view of ['setup','rack']) {
+    await page.locator(`#viewseg [data-view="${view}"]`).click();
+    const [ind,vr,xf]=[await box('ind'),await box('vrA'),await box('xf')];
+    expect(ind.x).toBeLessThan(vr.x); expect(Math.abs(ind.y-vr.y)).toBeLessThan(1); // inductance left, resistance middle, same row
+    expect(xf.y).toBeGreaterThan(ind.y+ind.height);
+  }
+  await expect(page.locator('#m-acam')).toBeVisible();
+  await page.locator('#labtabs [data-v="im"]').click();
+  await expect(page.locator('#viewseg')).toBeHidden(); await expect(page.locator('#m-xf')).toHaveCount(0);
+});
+
+test('pointer wiring works in both Lab 1 views and leads survive the switch', async ({ page }) => {
+  await open(page);
+  await page.locator('#labtabs [data-v="xf"]').click(); await page.locator('#modes [data-m="practice"]').click();
+  const tap=async j=>{const b=await page.locator('#j-'+j+' .sock').boundingBox();await page.mouse.click(b.x+b.width/2,b.y+b.height/2);};
+  await tap('W1im'); await tap('T1');
+  await page.locator('#viewseg [data-view="rack"]').click();
+  await tap('W1vm'); await tap('T2');
+  expect(await page.evaluate(()=>window.VB.S.wires.map(w=>w.a+'-'+w.b))).toEqual(['W1im-T1','W1vm-T2']);
+  await tap('AA0'); await tap('T3'); // a panel Lab 1 does not use
+  await page.locator('#viewseg [data-view="setup"]').click();
+  await expect(page.locator('#viewseg [data-view="rack"]')).toHaveAttribute('aria-pressed','true');
+  await page.evaluate(()=>{const v=window.VB;v.removeWire(v.S.wires.at(-1).id);});
+  await page.locator('#viewseg [data-view="setup"]').click();
+  await expect(page.locator('#m-acam')).toHaveCount(0);
+  await expect(page.locator('#cords .cord')).toHaveCount(2);
+  const gap=await page.evaluate(()=>{const c=document.querySelector('#cords .cord .plug'),k=window.VB.JK.W1im;return Math.hypot(c.getAttribute('cx')-k.x,c.getAttribute('cy')-k.y);});
+  expect(gap).toBeLessThan(1);
+});
+
+test('power meters show the solver readings and load controls appear only when needed', async ({ page }) => {
+  await open(page);
+  await page.locator('#labtabs [data-v="xf"]').click();
+  await expect(page.locator('#deck .lbox')).toHaveCount(0);
+  await page.locator('#exptabs [data-v="xf_r"]').click(); await expect(page.locator('#deck .lbox')).toHaveCount(1);
+  await page.locator('#exptabs [data-v="xf_rl"]').click(); await expect(page.locator('#deck .lbox')).toHaveCount(2);
+  await page.evaluate(()=>{const v=window.VB;v.go('xf','xf_oc');v.wireRef(v.LABS.xf.exps.xf_oc.ref);v.toggleBreaker();v.S.variac=v.S.variacT=0.58;});
+  await page.waitForTimeout(500);
+  const r=await page.evaluate(()=>({m:window.VB.S.R.w.w1,V:document.getElementById('pmv-w1').textContent,I:document.getElementById('pmi-w1').textContent,u:document.getElementById('pmiu-w1').textContent}));
+  expect(Number(r.V)).toBeCloseTo(r.m.V,1); expect(r.u).toBe('mA'); expect(Number(r.I)).toBeCloseTo(r.m.I*1000,1);
 });
 
 test('UI preserves OC/SC measurements, pairs unloading and renders predictions/loss curves', async ({ page }) => {
@@ -107,7 +152,7 @@ test('UI preserves OC/SC measurements, pairs unloading and renders predictions/l
     await page.evaluate(exp=>{
       const v=window.VB;v.wireRef(v.LABS.xf.exps[exp].ref);v.toggleBreaker();
       if(exp==='xf_r')v.S.sw.A=[0,0,0,0,1];
-      if(exp==='xf_rl'){v.S.sw.A=[0,1,1,0,0];v.S.sw.L=[0,1,1,0,0];v.S.xfScale=4/(3*Math.SQRT2);}
+      if(exp==='xf_rl'){v.S.sw.A=[0,1,1,0,0];v.S.sw.L=[0,1,1,0,0];}
       const read=r=>exp==='xf_sc'?r.w.w2.I:exp==='xf_oc'?r.w.w1.V:r.w.w2.V;
       const target=exp==='xf_sc'?4:120;let lo=0,hi=exp==='xf_sc'?0.4:0.9;
       for(let i=0;i<30;i++){v.S.variac=v.S.variacT=(lo+hi)/2;v.simStep(0);if(read(v.S.R)<target)lo=v.S.variac;else hi=v.S.variac;}
